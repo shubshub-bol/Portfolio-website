@@ -1,0 +1,15 @@
+shots
+.taste-skill
+proto*.html
+phone.html
+names.json
+assets/photos/photos.json
+assets/photos/img
+*.md
+.vercelignore
+assets/scenes
+assets/objects
+assets/layout/img
+assets/moments/_demo
+.env*
+.gitignore

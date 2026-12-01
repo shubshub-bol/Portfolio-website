@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Paglu's moves</title>
+<link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400..700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; } body { margin: 0; padding: 32px; font-family: "Reddit Sans", sans-serif; background: #fbf4ee; color: #2b2420; }
+  h1 { font: 400 48px/1 "Instrument Serif", serif; text-transform: uppercase; margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+  .tile { position: relative; height: 150px; border-radius: 20px; background: linear-gradient(#bfdcef, #f6dccb); overflow: hidden; }
+  .tile b { position: absolute; left: 14px; bottom: 12px; font: 400 24px/1 "Instrument Serif", serif; }
+  .tile i { position: absolute; left: 0; right: 0; top: 78px; height: 2px; background: rgb(43 36 32 / .25); }
+  .m { position: absolute; left: calc(50% - 24px); top: 48px; width: 48px; height: 30px; --face: 1; }
+  .m img { width: 100%; height: 100%; display: block; transform: scaleX(var(--face)); filter: drop-shadow(0 3px 4px rgb(90 60 40 / .25)); }
+
+  .m { top: 52px; } .m img { --f: 1; }
+  /* travelling moves move the wrapper; the body animation is in paglu-moves.css */
+  .walk { animation: walkx 5s linear infinite; } .walk img { animation: pm-walk .5s linear infinite, turn 5s steps(1) infinite; }
+  @keyframes walkx { 0%, 100% { left: 12%; } 50% { left: calc(88% - 48px); } }
+  @keyframes turn { 0%, 49.9% { transform: scaleX(1); } 50%, 100% { transform: scaleX(-1); } }
+  .moon { animation: moonx 4s linear infinite; } .moon img { --f: -1; transform: scaleX(-1); animation: pm-moon .9s ease-in-out infinite; }
+  @keyframes moonx { 0% { left: 8%; } 100% { left: calc(92% - 48px); } }
+  .sprint { animation: sprintx 2.4s cubic-bezier(.45,0,.55,1) infinite; } .sprint img { animation: pm-sprint .16s linear infinite; }
+  @keyframes sprintx { 0% { left: -60px; } 70%, 100% { left: calc(100% + 10px); } }
+  .look img { animation: pm-look 2.4s ease-out infinite, pm-lookflip 2.4s steps(1) infinite; }
+  .jump img { animation: pm-jump 1.3s cubic-bezier(.3,.7,.4,1) infinite; }
+  .sleep img { filter: saturate(.75) drop-shadow(0 3px 4px rgb(90 60 40 / .25)); animation: pm-nap 3s ease-in-out infinite; }
+  .punch img { animation: pm-punch 1s cubic-bezier(.2,.8,.3,1) infinite; }
+  .box img { animation: pm-box 1.6s ease-in-out infinite; }
+  .dance img { animation: pm-dance .9s ease-in-out infinite; }
+  .lift img { animation: pm-squat 1.6s ease-in-out infinite; }
+</style>
+<link rel="stylesheet" href="paglu-moves.css">
+</head>
+<body>
+  <h1>Claude Paglu's moves</h1>
+  <div class="grid">
+    <div class="tile"><i></i><span class="m walk"><img class="pm" src="assets/icons/claude-code.svg" alt=""></span><b>Walk</b></div>
+    <div class="tile"><i></i><span class="m moon"><img class="pm" src="assets/icons/claude-code.svg" alt=""></span><b>Moonwalk</b></div>
+    <div class="tile"><i></i><span class="m sprint"><img class="pm" src="assets/icons/claude-code.svg" alt=""></span><b>Sprint</b></div>
+    <div class="tile"><i></i><span class="m look"><img class="pm" src="assets/icons/claude-code.svg" alt=""></span><b>Look around</b></div>
+    <div class="tile"><i></i><span class="m jump"><img class="pm" src="assets/icons/claude-code.svg" alt=""></span><b>Jump</b></div>
+    <div class="tile"><i></i><span class="m sleep"><img class="pm" src="assets/icons/claude-code.svg" alt=""></span><b>Nap</b></div>
+    <div class="tile"><i></i><span class="m punch"><img class="pm" src="assets/icons/claude-code.svg" alt=""></span><b>Punch</b></div>
+    <div class="tile"><i></i><span class="m box"><img class="pm" src="assets/icons/claude-code.svg" alt=""></span><b>Shadowbox</b></div>
+    <div class="tile"><i></i><span class="m dance"><img class="pm" src="assets/icons/claude-code.svg" alt=""></span><b>Dance</b></div>
+    <div class="tile"><i></i><span class="m lift"><img class="pm" src="assets/icons/claude-code.svg" alt=""></span><b>Squat</b></div>
+  </div>
+</body>
+</html>

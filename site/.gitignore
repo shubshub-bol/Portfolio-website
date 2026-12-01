@@ -1,0 +1,13 @@
+.vercel
+.env*
+# local test output and the design kit's working files
+shots/
+.taste-skill/
+names.json
+# kit assets the page does not use (also excluded from the Vercel deploy)
+assets/photos/photos.json
+assets/photos/img/
+assets/scenes/
+assets/objects/
+assets/layout/img/
+assets/moments/_demo/

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools animations</title>
+<link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400..700&family=Instrument+Serif&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="paglu-moves.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 24px 64px; font-family: "Reddit Sans", sans-serif; background: #fbf4ee; color: #2b2420; }
+  h1 { font: 400 44px/1 "Instrument Serif", serif; text-transform: uppercase; margin: 0 0 24px; }
+  .demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 28px; }
+  .demo h2 { font: 400 28px/1 "Instrument Serif", serif; text-transform: uppercase; margin: 0 0 6px; display: flex; align-items: center; gap: 12px; }
+  .demo p { margin: 0 0 12px; color: #6e6158; font-size: 14px; }
+  .demo button.replay { margin-left: auto; font: 500 13px "Reddit Sans"; border: 0; border-radius: 999px; padding: 7px 14px; background: #2b2420; color: #fbf4ee; cursor: pointer; }
+  .box { position: relative; border-radius: 24px; background: #c6d2de; padding: 28px; }
+  .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px 12px; }
+  .t { display: grid; justify-items: start; gap: 6px; }
+  .tile { width: 56px; height: 56px; border-radius: 14px; background: #f3f5f7; display: grid; place-items: center; box-shadow: 0 1px 0 rgb(255 255 255 / .8) inset, 0 2px 6px rgb(40 60 80 / .1); transition: transform .3s cubic-bezier(.3,1.6,.5,1), box-shadow .3s; position: relative; }
+  .tile img { max-width: 34px; max-height: 34px; }
+  .tile img.w { max-width: 46px; }
+  .t span { font-size: 12px; line-height: 1.2; }
+
+  /* 1 pop-in wave */
+  .wave .t { opacity: 0; transform: translateY(14px) scale(.6); }
+  .wave.go .t { animation: pop .6s cubic-bezier(.3,1.6,.5,1) forwards; animation-delay: calc(var(--d) * 55ms); }
+  @keyframes pop { 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+
+  /* 2 terminal-linked */
+  .linked { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .term { border-radius: 12px; background: #fdfaf6; font: 12.5px/1.6 "JetBrains Mono", monospace; padding: 10px 14px; min-height: 64px; box-shadow: 0 8px 24px rgb(40 60 80 / .15); }
+  .term b { color: #c8643c; font-weight: 400; }
+  .tile.hot { transform: translateY(-6px); box-shadow: 0 0 0 3px #e8865a, 0 10px 20px rgb(200 100 60 / .3); }
+
+  /* 3 Paglu hops */
+  .hopper { position: absolute; width: 40px; height: 25px; left: 0; top: 0; transition: translate .42s cubic-bezier(.4,0,.6,1); pointer-events: none; z-index: 2; }
+  .hopper img { width: 100%; height: 100%; display: block; transform-origin: 50% 100%; }
+  .hopper.air img { animation: hopArc .42s ease-out; }
+  @keyframes hopArc { 0% { translate: 0 0; scale: 1.15 .8; } 45% { translate: 0 -26px; scale: .9 1.12; } 100% { translate: 0 0; scale: 1 1; } }
+  .tile.squash { animation: squash .35s ease-out; }
+  @keyframes squash { 30% { transform: scale(1.1, .82) translateY(3px); } 70% { transform: scale(.96, 1.05); } }
+
+  /* 4 hover bounce */
+  .hover .tile { cursor: pointer; }
+  .hover .tile:hover { transform: translateY(-6px) rotate(-6deg); box-shadow: 0 12px 20px rgb(40 60 80 / .18); }
+  .hover .tile:hover img { animation: jig .5s ease-in-out; }
+  @keyframes jig { 25% { rotate: 12deg; } 50% { rotate: -10deg; } 75% { rotate: 6deg; } }
+</style>
+</head>
+<body>
+<h1>Tools: four animations</h1>
+<div class="demos">
+  <section class="demo"><h2>1 · Pop-in wave <button class="replay" data-r="wave">Replay</button></h2><p>Tiles pop in diagonally when the section scrolls into view.</p><div class="box"><div class="grid wave" id="g1"></div></div></section>
+  <section class="demo"><h2>2 · Linked to terminal <button class="replay" data-r="linked">Replay</button></h2><p>Each package the terminal installs lights up its tile. Loops.</p><div class="box linked"><div class="grid" id="g2"></div><div class="term" id="term"></div></div></section>
+  <section class="demo"><h2>3 · Claude Paglu hops <button class="replay" data-r="hop">Replay</button></h2><p>The mascot jumps tile to tile; each tile squashes when he lands.</p><div class="box" id="hopbox"><div class="grid" id="g3"></div><span class="hopper" id="hopper"><img src="assets/icons/claude-code.svg" alt=""></span></div></section>
+  <section class="demo"><h2>4 · Hover bounce</h2><p>Move the mouse over a tile: it lifts, tilts and the logo jiggles. Mouse only.</p><div class="box"><div class="grid hover" id="g4"></div></div></section>
+</div>
+<script>
+const T = [['python','Python'],['pytorch','PyTorch'],['hugging-face','Hugging Face'],['claude-code','Claude Code'],['openai','OpenAI API'],
+ ['gemini','Gemini'],['ollama','Ollama'],['mcp','MCP'],['langchain','LangChain'],['streamlit','Streamlit',1],
+ ['crewai','CrewAI',1],['n8n','n8n',1],['chroma','ChromaDB'],['pinecone','Pinecone'],['meta','FAISS'],
+ ['livekit','LiveKit'],['fastapi','FastAPI'],['docker','Docker'],['aws','AWS'],['azure','Azure']];
+function build(id) { const g = document.getElementById(id);
+  g.innerHTML = T.map(([i, n, w], k) => `<div class="t" style="--d:${(k % 5) + Math.floor(k / 5)}" data-i="${i}"><span class="tile"><img class="${w ? 'w' : ''}" src="assets/icons/${i}.svg" alt=""></span><span>${n}</span></div>`).join('');
+  return g; }
+['g1','g2','g3','g4'].forEach(build);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// 1
+function wave() { const g = document.getElementById('g1'); g.classList.remove('go'); void g.offsetWidth; g.classList.add('go'); }
+new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && wave()), { threshold: .4 }).observe(document.getElementById('g1'));
+
+// 2
+const PKGS = [['torch','pytorch'],['transformers','hugging-face'],['langchain','langchain'],['crewai','crewai'],['mcp','mcp'],['chromadb','chroma'],['pinecone','pinecone'],['faiss-cpu','meta'],['ollama','ollama'],['google-genai','gemini'],['openai','openai'],['livekit','livekit'],['streamlit','streamlit'],['fastapi','fastapi']];
+let linkRun = 0;
+async function linked() { const run = ++linkRun; const term = document.getElementById('term'); const g = document.getElementById('g2');
+  while (run === linkRun) {
+    for (const [pkg, icon] of PKGS) { if (run !== linkRun) return;
+      term.innerHTML = `~/ml-stack $ pip install <b>${pkg}</b><br>&#10003; ${pkg} installed`;
+      const tile = g.querySelector(`[data-i="${icon}"] .tile`); tile.classList.add('hot'); await wait(900); tile.classList.remove('hot'); await wait(150); }
+    term.innerHTML = '~/ml-stack $ <b>all set</b> &#10003;'; await wait(1500); } }
+linked();
+
+// 3
+let hopRun = 0;
+async function hop() { const run = ++hopRun; const box = document.getElementById('hopbox'), h = document.getElementById('hopper'); const tiles = [...document.querySelectorAll('#g3 .tile')];
+  const place = (t) => { const b = box.getBoundingClientRect(), r = t.getBoundingClientRect(); h.style.translate = `${r.left - b.left + 8}px ${r.top - b.top - 22}px`; };
+  h.style.transition = 'none'; place(tiles[0]); void h.offsetWidth; h.style.transition = '';
+  let i = 0;
+  while (run === hopRun) { await wait(300 + Math.random() * 500); if (run !== hopRun) return;
+    let n; do { n = Math.floor(Math.random() * tiles.length); } while (n === i);
+    // hop to a neighbour mostly, sometimes far
+    if (Math.random() < .7) { const opts = [i - 1, i + 1, i - 5, i + 5].filter((k) => k >= 0 && k < tiles.length && !(k === i - 1 && i % 5 === 0) && !(k === i + 1 && i % 5 === 4)); n = opts[Math.floor(Math.random() * opts.length)]; }
+    h.style.setProperty('--f', tiles[n].getBoundingClientRect().left >= tiles[i].getBoundingClientRect().left ? 1 : -1);
+    h.querySelector('img').style.transform = `scaleX(${tiles[n].getBoundingClientRect().left >= tiles[i].getBoundingClientRect().left ? 1 : -1})`;
+    h.classList.remove('air'); void h.offsetWidth; h.classList.add('air'); place(tiles[n]); i = n;
+    await wait(400); tiles[n].classList.remove('squash'); void tiles[n].offsetWidth; tiles[n].classList.add('squash'); } }
+hop();
+
+document.querySelectorAll('.replay').forEach((b) => b.addEventListener('click', () => ({ wave, linked, hop })[b.dataset.r]()));
+</script>
+</body>
+</html>

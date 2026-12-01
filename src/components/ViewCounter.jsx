@@ -11,7 +11,7 @@ const ViewCounter = () => {
         // Key: visits
         fetch('https://api.counterapi.dev/v1/shubham-portfolio-v2/visits/up')
             .then(res => res.json())
-            .then(data => setViews(data.count))
+            .then(data => setViews(Number.isFinite(data?.count) ? data.count : 1))
             .catch(err => {
                 console.error("Error fetching views:", err);
                 setViews(1);

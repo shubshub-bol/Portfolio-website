@@ -1,0 +1,59 @@
+/* Claude Paglu's moves. Each move animates only the mascot image, using translate / rotate / scale,
+   so they combine with the facing flip (transform: scaleX(var(--face))). --f is +1 facing right, -1 left.
+   Principles: feet on the ground (origin at the bottom), a wind-up before each action, squash and stretch, clear rhythm. */
+.pm { transform-origin: 50% 100%; }
+
+/* walk: every step tips forward a little and lifts, alternating */
+@keyframes pm-walk { 0%, 100% { translate: 0 0; rotate: 0deg; scale: 1 1; }
+  25% { translate: 0 -3px; rotate: calc(var(--f) * 4deg); scale: .98 1.03; }
+  50% { translate: 0 0; rotate: 0deg; scale: 1.03 .97; }
+  75% { translate: 0 -3px; rotate: calc(var(--f) * -2deg); scale: .98 1.03; } }
+
+/* moonwalk: leaning BACK, a glide then a little heel-pop, over and over */
+@keyframes pm-moon { 0%, 100% { rotate: calc(var(--f) * -10deg); scale: 1.04 .96; translate: 0 0; }
+  40% { rotate: calc(var(--f) * -12deg); scale: 1.06 .94; translate: 0 0; }
+  55% { rotate: calc(var(--f) * -6deg); scale: .96 1.05; translate: 0 -3px; }
+  70% { rotate: calc(var(--f) * -10deg); scale: 1.04 .96; translate: 0 0; } }
+
+/* sprint: hard forward lean, stretched, quick feet */
+@keyframes pm-sprint { 0%, 100% { rotate: calc(var(--f) * 14deg); scale: 1.12 .92; translate: 0 0; }
+  50% { rotate: calc(var(--f) * 16deg); scale: 1.08 .95; translate: 0 -4px; } }
+
+/* look around: squash at each turn, a short hold, then the other way (the flip itself is done by the parent) */
+@keyframes pm-look { 0%, 100% { scale: 1 1; } 8% { scale: .9 1.06; } 16% { scale: 1.04 .97; } 24% { scale: 1 1; }
+  50% { scale: 1 1; } 58% { scale: .9 1.06; } 66% { scale: 1.04 .97; } 74% { scale: 1 1; } }
+@keyframes pm-lookflip { 0%, 49.9% { transform: scaleX(1); } 50%, 100% { transform: scaleX(-1); } }
+
+/* jump: crouch, launch stretched, hang, land squashed, settle */
+@keyframes pm-jump { 0% { translate: 0 0; scale: 1 1; } 18% { translate: 0 0; scale: 1.18 .78; }
+  40% { translate: 0 -34px; scale: .9 1.14; } 55% { translate: 0 -38px; scale: 1 1; }
+  75% { translate: 0 0; scale: 1.2 .8; } 88% { scale: .96 1.04; } 100% { translate: 0 0; scale: 1 1; } }
+
+/* nap: sinks low and tips over a little, slow breathing */
+@keyframes pm-nap { 0%, 100% { scale: 1.1 .7; rotate: calc(var(--f) * -6deg); translate: 0 1px; }
+  50% { scale: 1.13 .76; rotate: calc(var(--f) * -6deg); translate: 0 1px; } }
+
+/* punch: pull back, explode forward stretched, recoil, hold guard */
+@keyframes pm-punch { 0% { translate: 0 0; scale: 1 1; rotate: 0deg; }
+  25% { translate: calc(var(--f) * -6px) 0; scale: .9 1.06; rotate: calc(var(--f) * -8deg); }
+  38% { translate: calc(var(--f) * 14px) 0; scale: 1.28 .86; rotate: calc(var(--f) * 6deg); }
+  55% { translate: calc(var(--f) * 4px) 0; scale: 1 1; rotate: 0deg; } 100% { translate: 0 0; scale: 1 1; rotate: 0deg; } }
+
+/* shadowbox: duck and weave low, pop up with a double jab */
+@keyframes pm-box { 0%, 100% { translate: 0 0; scale: 1 1; rotate: 0deg; }
+  15% { translate: calc(var(--f) * -5px) 4px; scale: 1.08 .86; rotate: calc(var(--f) * -10deg); }
+  30% { translate: calc(var(--f) * 5px) 4px; scale: 1.08 .86; rotate: calc(var(--f) * 10deg); }
+  45% { translate: 0 -2px; scale: .96 1.05; rotate: 0deg; }
+  55% { translate: calc(var(--f) * 10px) -2px; scale: 1.18 .92; }
+  62% { translate: 0 -2px; scale: 1 1; }
+  72% { translate: calc(var(--f) * 10px) -2px; scale: 1.18 .92; } 82% { translate: 0 0; scale: 1 1; } }
+
+/* dance: sway side to side, bouncing down on every beat */
+@keyframes pm-dance { 0%, 100% { rotate: -14deg; translate: -4px 0; scale: 1.06 .92; }
+  25% { rotate: 0deg; translate: 0 -6px; scale: .95 1.06; }
+  50% { rotate: 14deg; translate: 4px 0; scale: 1.06 .92; }
+  75% { rotate: 0deg; translate: 0 -6px; scale: .95 1.06; } }
+
+/* squat: a deep squat, hold, drive up tall, settle */
+@keyframes pm-squat { 0%, 100% { scale: 1 1; translate: 0 0; } 30% { scale: 1.2 .7; } 45% { scale: 1.2 .7; }
+  62% { scale: .9 1.14; translate: 0 -4px; } 78% { scale: 1.04 .96; translate: 0 0; } }

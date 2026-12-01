@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="en" class="nav-top" data-type="software" data-radius="soft" data-ground="sky" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shubham Yadav: AI engineer for LLM agents and RAG systems</title>
+<meta name="description" content="Shubham Yadav is an AI engineer who builds LLM agents, multi-agent workflows and RAG pipelines, currently an agentic AI developer at Bradsol in Hyderabad.">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400..700&family=Instrument+Serif&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="paglu-moves.css">
+<style>
+:root {
+  --p-bg: #fbf4ee; --p-surface: #f3e8de; --p-ink: #2b2420; --p-muted: #6e6158;
+  --p-accent: #c8583a; --p-accent-ink: #ffffff; --p-action: #2b2420; --p-action-ink: #fbf4ee;
+  --p-inv-bg: #2b2420; --p-inv-surface: #3a302a; --p-inv-ink: #fbf4ee; --p-inv-muted: #cbbdb2;
+  --p-inv-accent: #f2a15f; --p-inv-accent-ink: #2b2420; --p-inv-action: #fbf4ee; --p-inv-action-ink: #2b2420;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-text: "Reddit Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.005em;
+  --display-tracking-xl: -0.01em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/search/fragment.css">
+<link rel="stylesheet" href="assets/ui/stat/fragment.css">
+<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
+<style>
+  /* hero: a painted landscape, full screen, that shrinks into a rounded card as you scroll (the dive) */
+  section.hero.hero--dive { height: 200svh; padding: 0; min-height: 0; }
+  .dive { position: sticky; top: 0; height: 100svh; overflow: hidden; --p: 0; }
+  .dive__frame { position: absolute; inset: 0; overflow: hidden;
+    transform: translateY(calc(var(--p) * var(--nav) * .5)) scale(calc(1 - var(--p) * .14)); border-radius: calc(var(--p) * 40px); will-change: transform; backface-visibility: hidden;
+    --fx-bg: #f7d9c4; --fx-surface: #b9d7e8; --fx-ink: #6f9a7a; --fx-accent: #f2a15f; background: linear-gradient(#bfdcef, #f7d9c4 55%, #a9c99a); }
+  .land { position: absolute; inset: 0; }
+  .land > svg { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 100%; will-change: transform; backface-visibility: hidden; }
+  .land__l1 { transform: translateY(calc(var(--p) * 30px)); }
+  .land__l2 { transform: translateY(calc(var(--p) * 60px)) scale(calc(1 + var(--p) * .05)); }
+  .land__l3 { transform: translateY(calc(var(--p) * 100px)) scale(calc(1 + var(--p) * .12)); }
+  .land__l4 { transform: translateY(calc(var(--p) * 160px)) scale(calc(1 + var(--p) * .2)); }
+  .dive__sun { position: absolute; left: 50%; top: 22%; width: 46vmin; height: 46vmin; translate: -50% -50%; border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 236 200 / .95), rgb(255 200 150 / .35) 45%, transparent 70%); animation: sun 9s ease-in-out infinite alternate; pointer-events: none; will-change: transform, opacity; }
+  @keyframes sun { to { scale: 1.12; opacity: .85; } }
+  .dive__copy { position: absolute; inset: 0; will-change: transform, opacity; display: grid; place-content: center; justify-items: center; text-align: center; padding: var(--nav) var(--gut) 0;
+    opacity: calc(1 - var(--p) * 1.6); transform: translateY(calc(var(--p) * -60px)) scale(calc(1 - var(--p) * .08)); color: #2b2420; padding-bottom: 18svh; }
+  .dive__copy h1 { font: 400 clamp(48px, 8.4vw, 132px)/.92 "Instrument Serif", Georgia, serif; text-transform: uppercase; letter-spacing: -0.01em; margin: 0; }
+  .dive__kicker { font: 500 14px/1 var(--font-text); letter-spacing: .02em; margin: 0 0 20px; background: rgb(255 255 255 / .55); padding: 8px 14px; border-radius: 99px; }
+  .dive__lead { font-size: 20px; line-height: 1.5; max-width: min(34em, 100%); margin: 18px 0 32px; }
+  .dive__copy .btn-row { justify-content: center; }
+  .dive__copy .btn.btn--secondary { background: rgb(255 255 255 / .6); color: #2b2420; border-color: rgb(43 36 32 / .2); }
+  .dive__hint { position: absolute; left: 50%; bottom: 20px; translate: -50% 0; margin: 0; font: 500 13px/1 var(--font-text); color: #2b2420; opacity: calc(.9 - var(--p) * 3); letter-spacing: .2em; text-transform: uppercase; }
+  @media (prefers-reduced-motion: reduce) { section.hero.hero--dive { height: 100svh; } .dive { --p: 0 !important; } .dive__sun { animation: none; } }
+  @media (max-width: 639px) { .dive__lead { font-size: 17px; } }
+  /* the RAG flow: files float into a glowing orb, which feeds a network of facts */
+  .flow { display: grid; gap: var(--s-6); }
+  .flow__card { position: relative; height: clamp(320px, 52svh, 520px); border-radius: 28px; overflow: hidden; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    background: linear-gradient(135deg, #f7e3d6, #f3f1f6 50%, #dcebf3); }
+  .flow__in { position: relative; height: 100%; }
+  .flow__in span { position: absolute; left: var(--x); top: var(--y); width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; font: 500 12px/1 var(--font-mono); color: #6b5a50;
+    background: radial-gradient(circle at 35% 30%, #fff, #f4d8e0 70%, #c9def0); box-shadow: 0 8px 20px rgb(120 90 80 / .18); animation: into 3.6s cubic-bezier(.5,0,.6,1) var(--d) infinite; }
+  @keyframes into { 0% { transform: none; opacity: 0; } 12% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translateX(16vw) scale(.3); opacity: 0; } }
+  .flow__orb { width: clamp(140px, 18vw, 240px); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff 0%, #e9f4ff 25%, #c8def6 50%, #f3c6d6 75%, #f6dfc8 100%); box-shadow: 0 0 60px rgb(200 220 255 / .9), 0 0 120px rgb(246 200 214 / .6); animation: orb 4s ease-in-out infinite alternate; }
+  @keyframes orb { to { transform: scale(1.06) rotate(20deg); box-shadow: 0 0 80px rgb(200 220 255 / 1), 0 0 160px rgb(246 200 214 / .8); } }
+  .flow__net { width: 100%; height: 80%; }
+  .flow__lines path { fill: none; stroke: #9fb7cc; stroke-width: 1.5; }
+  .flow__nodes circle { fill: #e8f1f8; stroke: #9fb7cc; stroke-width: 1.5; }
+  .flow__pulse { fill: #f2a15f; filter: drop-shadow(0 0 6px #f2a15f); }
+  .flow__pills { display: flex; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; }
+  .flow__pill { display: inline-flex; align-items: center; gap: 6px; padding: 14px 22px; border-radius: 99px; background: #f7f3ee; color: #222; font: 500 15px/1 var(--font-text); letter-spacing: .04em; text-transform: uppercase; }
+  .flow__pill i { width: 9px; height: 9px; border-radius: 50%; background: #d9d4cf; } .flow__pill i:first-child { background: #e5483b; }
+  @media (prefers-reduced-motion: reduce) { .flow__in span, .flow__orb { animation: none; } }
+  @media (max-width: 639px) { .flow__card { grid-template-columns: 1fr; grid-template-rows: 1fr auto 1fr; } .flow__in span { width: 44px; height: 44px; } .flow__pills { justify-content: start; } }
+  /* beyond code: five small worlds, each with its own small animation */
+  .life { --tile-h: 262px; row-gap: 24px; }
+  .life .life__tile { position: relative; height: var(--tile-h); border-radius: 24px; overflow: hidden; padding: 28px; display: grid; align-content: end; background: #1b1b1b; border: 1px solid rgb(255 255 255 / .06); }
+  .life__txt h3, .life__big { font: 400 clamp(28px, 2.6vw, 40px)/1 "Instrument Serif", Georgia, serif; margin: 0 0 8px; color: var(--ink); }
+  .life__big { font-size: clamp(44px, 4.4vw, 72px); }
+  .life__txt p { margin: 0; color: #cfcfcf; max-width: 32em; }
+  .life .life__run { background: linear-gradient(135deg, #f7dcc8, #f3c3a5); } .life__run .life__big, .life__run p { color: #2b2420; }
+  .life__route { position: absolute; left: 6%; top: 8%; width: 88%; height: 40%; }
+  .life__route path { fill: none; stroke: #2b2420; stroke-width: 3; stroke-dasharray: 8 8; stroke-dashoffset: 0; animation: route 6s linear infinite; }
+  .life__route circle { fill: #e5483b; }
+  @keyframes route { to { stroke-dashoffset: -160; } }
+  .life .life__box { background: linear-gradient(160deg, #2a1414, #1b1b1b); }
+  .bag { position: absolute; left: 50%; top: 0; transform-origin: 50% 0; animation: swing 2.6s ease-in-out infinite; }
+  .bag__chain { display: block; width: 2px; height: 28px; margin: 0 auto; background: #777; }
+  .bag__body { display: block; width: 56px; height: 96px; border-radius: 30px; background: linear-gradient(90deg, #8f1f1f, #d4423a 45%, #8f1f1f); box-shadow: inset 0 -10px 0 rgb(0 0 0 / .25), inset 0 10px 0 rgb(0 0 0 / .25); }
+  @keyframes swing { 0%, 100% { rotate: -9deg; } 18% { rotate: 14deg; } 40% { rotate: -6deg; } 60% { rotate: 4deg; } }
+  .life .life__cube { background: linear-gradient(160deg, #13212d, #1b1b1b); }
+  .cube-scene { position: absolute; left: 50%; top: 30%; translate: -50% -50%; perspective: 600px; }
+  .cube { position: relative; width: 84px; height: 84px; transform-style: preserve-3d; animation: spin 7s linear infinite; }
+  .cube__f { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 3px; background: #111; border-radius: 8px; }
+  .cube__f i { background: var(--c); border-radius: 4px; }
+  .cube__f--f { transform: translateZ(42px); } .cube__f--b { transform: rotateY(180deg) translateZ(42px); }
+  .cube__f--r { transform: rotateY(90deg) translateZ(42px); } .cube__f--l { transform: rotateY(-90deg) translateZ(42px); }
+  .cube__f--t { transform: rotateX(90deg) translateZ(42px); } .cube__f--d { transform: rotateX(-90deg) translateZ(42px); }
+  @keyframes spin { from { transform: rotateX(-24deg) rotateY(0); } to { transform: rotateX(-24deg) rotateY(360deg); } }
+  .life .life__cards { background: linear-gradient(160deg, #142318, #1b1b1b); cursor: pointer; }
+  .fan { position: absolute; left: 50%; top: 30%; }
+  .fan span { position: absolute; left: -32px; top: -46px; width: 64px; height: 92px; border-radius: 8px; background: #fbf8f2; color: #1b1b1b; font: 500 18px/1 var(--font-text); padding: 8px; box-shadow: 0 6px 16px rgb(0 0 0 / .4);
+    transform-origin: 50% 120%; transition: rotate .5s cubic-bezier(.16,1,.3,1), translate .5s cubic-bezier(.16,1,.3,1); }
+  .fan span:nth-child(2), .fan span:nth-child(4) { color: #c8312b; }
+  .life__cards:is(:hover, :focus-visible) .fan span { rotate: calc((var(--i) - 2) * 16deg); translate: 0 -8px; }
+  .fan span:nth-child(1) { --i: 0; } .fan span:nth-child(2) { --i: 1; } .fan span:nth-child(3) { --i: 2; } .fan span:nth-child(4) { --i: 3; } .fan span:nth-child(5) { --i: 4; }
+  .life .life__badminton { background: linear-gradient(160deg, #2a2412, #1b1b1b); }
+  .life .life__gym { background: linear-gradient(160deg, #dcefd9, #f3e8de); }
+  .life .life__planb { background: linear-gradient(160deg, #241d12, #1b1b1b); }
+  .life .life__reel { background: linear-gradient(160deg, #2b1830, #1b1b1b); }
+  .phone { position: absolute; left: 50%; top: 22px; translate: -50% 0; width: 64px; height: 112px; border-radius: 14px; background: #0b0b0b; padding: 5px; box-shadow: 0 10px 30px rgb(0 0 0 / .5); }
+  .phone__screen { position: relative; height: 100%; border-radius: 14px; overflow: hidden; background: linear-gradient(200deg, #f6ae6b, #e5483b 50%, #2f6fb0); background-size: 100% 300%; animation: reel 6s ease-in-out infinite alternate; }
+  @keyframes reel { to { background-position: 0 100%; } }
+  .phone__rec { position: absolute; top: 8px; left: 8px; width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: blink 1.2s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .2; } }
+  .phone__play { position: absolute; left: 50%; top: 50%; translate: -40% -50%; border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent rgb(255 255 255 / .9); }
+  .phone__bar { position: absolute; left: 8px; right: 8px; bottom: 10px; height: 3px; border-radius: 3px; background: rgb(255 255 255 / .35); overflow: hidden; }
+  .phone__bar::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: 0 50%; animation: prog 6s linear infinite; }
+  @keyframes prog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) { .life__route path, .bag, .cube, .phone__screen, .phone__rec, .phone__bar::after { animation: none; } }
+  @media (max-width: 1023px) { .life { --tile-h: 260px; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #life { --h: 2; } }
+  @media (max-width: 639px) { .life { --tile-h: 200px; } #life .grid.life { grid-template-columns: 1fr 1fr; gap: 12px; } #life .life__tile { grid-column: auto; padding: 16px; } #life .life__txt :is(h3, .life__big) { font-size: 20px; } #life .life__txt p:not(.life__big) { display: none; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { #projects .panel { --p-h: 200px !important; } }
+  /* a tile's own video (assets/video/<name>.mp4) covers its drawing once the file exists; the words stay on top */
+  .life__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; z-index: 0; }
+  .life__tile.has-video .life__video { opacity: 1; }
+  .life__tile.has-video > :not(.life__video):not(.life__txt) { display: none; }
+  .life__tile.has-video::after { content: ""; position: absolute; inset: auto 0 0 0; height: 38%; background: linear-gradient(transparent, rgb(0 0 0 / .55)); pointer-events: none; z-index: 0; }
+  .life__tile.has-video .life__txt { position: relative; z-index: 1; }
+  .life__tile.has-video .life__txt :is(h3, .life__big) { color: #fff; font-size: 26px; margin: 0; text-shadow: 0 1px 12px rgb(0 0 0 / .5); }
+  .life__tile.has-video .life__txt p { color: #fff; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .4s, opacity .3s, margin .4s; }
+  .life__tile.has-video:is(:hover, :focus-within) .life__txt p { max-height: 4em; opacity: .9; margin-top: 6px; }
+  /* a video tile opens its full video, with sound, in a full-screen viewer */
+  .life__tile.has-video { cursor: pointer; }
+  .life__tile.has-video::before { content: ""; position: absolute; z-index: 2; right: 16px; top: 16px; width: 40px; height: 40px; border-radius: 50%;
+    background: rgb(255 255 255 / .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 3.5v9l7.5-4.5z' fill='%23111'/%3E%3C/svg%3E") center / 18px no-repeat;
+    transition: transform .2s; }
+  .life__tile.has-video:hover::before { transform: scale(1.1); }
+  .life__tile.has-video:hover .life__video { transform: scale(1.03); }
+  .life__video { transition: opacity .6s, transform .6s; }
+  .viewer { width: fit-content; max-width: min(760px, 92vw); padding: 14px; border: 1px solid rgb(255 255 255 / .5); border-radius: 28px; overflow: visible;
+    background: linear-gradient(160deg, rgb(247 220 200 / .92), rgb(214 230 243 / .92)); color: #2b2420; box-shadow: 0 40px 120px rgb(0 0 0 / .55); }
+  .viewer[open] { animation: pop .45s cubic-bezier(.16, 1, .3, 1); }
+  @keyframes pop { from { opacity: 0; transform: translateY(24px) scale(.94); } }
+  .viewer::backdrop { background: rgb(17 17 17 / .6); backdrop-filter: blur(10px); }
+  .viewer__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 6px 12px; }
+  .viewer__title { margin: 0; font: 400 28px/1 "Instrument Serif", Georgia, serif; }
+  .viewer__close { width: 36px; height: 36px; flex: none; border-radius: 50%; border: 0; background: rgb(43 36 32 / .1); color: #2b2420; font: 400 22px/1 var(--font-text); cursor: pointer; transition: background .2s, transform .2s; }
+  .viewer__close:hover { background: rgb(43 36 32 / .2); transform: rotate(90deg); }
+  .viewer__video { display: block; width: min(720px, calc(92vw - 28px)); height: auto; aspect-ratio: 16 / 9; max-height: 62svh; margin: 0 auto; border-radius: 18px; background: #e9e1da; object-fit: cover; }
+  .viewer.is-tall { max-width: min(440px, 92vw); }
+  .viewer.is-tall .viewer__video { width: auto; height: min(76svh, 680px); max-width: calc(92vw - 28px); aspect-ratio: 9 / 16; max-height: none; }
+  @media (prefers-reduced-motion: reduce) { .viewer[open] { animation: none; } }
+  /* a tile with the client's photograph: the picture fills it, the title sits small at the foot */
+  .life__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; transition: transform .6s; }
+  .life__tile.has-photo:hover .life__photo { transform: scale(1.03); }
+  .life__tile.has-photo::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(transparent, rgb(0 0 0 / .6)); pointer-events: none; }
+  .life__tile.has-photo .life__txt { position: relative; z-index: 1; }
+  .life .life__tile.has-photo .life__txt :is(h3, p, .life__big) { color: #fff; text-shadow: 0 1px 12px rgb(0 0 0 / .45); }
+  .life .life__tile.has-photo .life__txt :is(h3, .life__big) { font-size: 30px; margin: 0; }
+  .life__tile.has-photo .life__txt p:not(.life__big) { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .4s, opacity .3s, margin .4s; }
+  .life__tile.has-photo:is(:hover, :focus-within) .life__txt p:not(.life__big) { max-height: 4em; opacity: .95; margin-top: 6px; }
+  /* my profiles: round logo buttons */
+  .socials-row { display: flex; gap: 10px; margin-top: 20px; justify-content: center; }
+  .socials-row a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #111; box-shadow: 0 4px 14px rgb(0 0 0 / .12); transition: transform .2s, box-shadow .2s; }
+  .socials-row a:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgb(0 0 0 / .2); }
+  .socials-row a:active { transform: translateY(0); }
+  .socials-row svg, .socials-row img { width: 20px; height: 20px; }
+  .socials-row a { color: #fff; }
+  .socials-row a[aria-label="GitHub"] { background: #24292f; }
+  .socials-row a[aria-label="LinkedIn"] { background: #fff; }
+  .socials-row a[aria-label="LinkedIn"] img { width: 26px; height: 26px; }
+  .socials-row a[aria-label="X"] { background: #000; }
+  .socials-row a[aria-label="Instagram"] { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+  .socials-row--foot { margin-top: 0; justify-content: flex-start; }
+  /* the top bar: clear over the painted hero, slides away on scroll down, returns as frosted glass on scroll up */
+  header.nav { background: transparent; border-bottom-color: transparent; box-shadow: none; transition: transform .4s cubic-bezier(.16,1,.3,1), background-color .3s, border-color .3s, backdrop-filter .3s; }
+  html.nav-hide header.nav { transform: translateY(-100%); }
+  html:not(.nav-top) header.nav { background: rgb(17 17 17 / .72); border-bottom-color: rgb(255 255 255 / .08); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  html.nav-top header.nav :is(.nav__logo, .nav__link, .nav__toggle) { color: #2b2420; }
+  html.nav-top header.nav .nav__toggle { border-color: rgb(43 36 32 / .25); }
+  html.nav-top header.nav .nav__link::after { background: #2b2420; }
+  html.nav-top header.nav .mark { --mark-ink: #2b2420; }
+  @media (prefers-reduced-motion: reduce) { header.nav { transition: none; } }
+  /* one look for the whole site, taken from the painted hero: cream and sky grounds, uppercase serif headings, pastel tiles */
+  body { background: #fbf4ee; }
+  main > section.section:nth-of-type(odd of .section) { background: linear-gradient(180deg, #fbf4ee, #f6ebe2); }
+  main > section.section:nth-of-type(even of .section) { background: linear-gradient(180deg, #eef4f8, #f4efe9); }
+  .visits b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  footer.closing { background: linear-gradient(180deg, #f4efe9, #f7d9c4); }
+  h2, .closing h2 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0; line-height: .95; font-size: clamp(40px, 4.6vw, 72px); }
+  h2 .muted { color: #8a7a6f; }
+  .card h3, .mo-pc__step h3 { font-family: var(--font-display); font-weight: 400; font-size: 26px; letter-spacing: 0; }
+  .btn.btn--primary { background: #2b2420; color: #fbf4ee; }
+  .btn.btn--secondary { background: rgb(255 255 255 / .7); color: #2b2420; border-color: rgb(43 36 32 / .18); }
+  .link { color: #2b2420; }
+  /* the top bar once you scroll: light frosted glass, dark ink */
+  html:not(.nav-top) header.nav { background: rgb(251 244 238 / .78); border-bottom-color: rgb(43 36 32 / .08); }
+  header.nav :is(.nav__logo, .nav__link, .nav__toggle) { color: #2b2420; }
+  /* pastel tiles in Beyond code */
+  .life .life__tile { border-color: rgb(43 36 32 / .06); box-shadow: 0 10px 30px rgb(120 90 70 / .10); }
+  .life .life__box { background: linear-gradient(160deg, #f6d2cc, #f3e8de); }
+  .life .life__cube { background: linear-gradient(160deg, #d9e9f5, #f3e8de); }
+  .life .life__cards { background: linear-gradient(160deg, #dcefd9, #f3e8de); }
+  .life .life__badminton { background: linear-gradient(160deg, #f8ecc6, #f3e8de); }
+  .life .life__planb { background: linear-gradient(160deg, #efe0cf, #f3e8de); }
+  .life .life__reel { background: linear-gradient(160deg, #f4d6e2, #f3e8de); }
+  .life .life__tile:not(.has-video):not(.has-photo) .life__txt :is(h3, p) { color: #2b2420; }
+  .life__txt p { color: #5e524a; }
+  /* the RAG flow and the pills sit on the light page */
+  .flow__card { box-shadow: 0 20px 60px rgb(120 90 70 / .12); }
+  .flow__pill { background: #fff; box-shadow: 0 6px 18px rgb(120 90 70 / .10); }
+  /* the soundtrack control on a light page */
+  .soundtrack__btn { background: rgb(255 255 255 / .85); border-color: rgb(43 36 32 / .12); color: #2b2420; box-shadow: 0 6px 18px rgb(120 90 70 / .15); }
+  .soundtrack__btn:hover { background: #fff; }
+  .soundtrack__eq i { background: #b8aaa0; }
+  /* the journey's chapter cards: the year set large in the hero's serif */
+  .yr { display: grid; justify-items: center; gap: 12px; text-align: center; color: #2b2420; }
+  .yr b { font: 400 clamp(96px, 12vw, 200px)/.85 "Instrument Serif", Georgia, serif; letter-spacing: -0.02em; }
+  .yr span { font: 500 15px/1.3 var(--font-text); letter-spacing: .04em; text-transform: uppercase; color: #6e6158; }
+  #journey .mo-pc__visual--lit { background: linear-gradient(160deg, #f7dcc8, #dcebf3); }
+  @media (max-width: 639px) { .yr b { font-size: 64px; } }
+  .yr__logo { height: 84px; width: auto; max-width: 70%; object-fit: contain; margin-bottom: 8px; }
+  .yr__logo--trinity { height: 46px; }
+  .yr__logo--bradsol { height: 64px; }
+  .yr b { font-size: clamp(72px, 9vw, 150px); }
+  @media (max-width: 639px) { .yr__logo { height: 44px; } .yr__logo--trinity { height: 26px; } .yr__logo--bradsol { height: 36px; } }
+  /* the combined tile: the cube on the left, the card fan on the right */
+  .life__combo .cube-scene { left: 32%; top: 32%; } .life__combo .cube { width: 64px; height: 64px; } .life__combo .cube__f--f, .life__combo .cube__f--b, .life__combo .cube__f--r, .life__combo .cube__f--l, .life__combo .cube__f--t, .life__combo .cube__f--d { --z: 32px; }
+  .life__combo .fan { left: 70%; top: 28%; } .life__combo:is(:hover, :focus-visible) .fan span { rotate: calc((var(--i) - 2) * 16deg); translate: 0 -8px; }
+  .life .life__glowup { background: linear-gradient(160deg, #f4d6e2, #f3e8de); }
+  .life .life__kerala { background: linear-gradient(160deg, #d9e9f5, #f3e8de); }
+  /* titles on photo and video tiles: a small frosted dark label, readable on any frame */
+  .life .life__tile:is(.has-video, .has-photo) .life__txt { justify-self: start; width: fit-content; padding: 8px 14px 10px; border-radius: 14px; background: rgb(20 16 14 / .5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); max-width: 100%; }
+  .life .life__tile:is(.has-video, .has-photo) .life__txt :is(h3, .life__big) { font-size: 24px; line-height: 1.05; text-shadow: none; }
+  .life .life__tile:is(.has-video, .has-photo)::after { display: none; }
+  /* never clip or overlap: a section is at least its screens tall, and grows when its content needs more */
+  /* sections hug their content: no forced full-screen height, a modest gap between them (was 72 + 120 = 192px) */
+  main > section.section:not([data-moment="pinned-chapters"]), footer.closing { height: auto !important; min-height: 0 !important; padding-top: 88px !important; padding-bottom: 32px !important; }
+  footer.closing > .wrap { display: grid; gap: var(--s-8); align-content: space-between; min-height: inherit; }
+  #goals .rows + p { margin-top: var(--s-6); }
+  main > section.section > .wrap { height: auto !important; }
+  #goals { overflow: clip; }
+  #work .app.fill { flex: none; height: clamp(400px, calc(100svh - 330px), 560px); }
+  #tools .tools-row.fill { flex: none; height: auto; }
+  @media (min-width: 1024px) { #tools .tools-row > .frame { --ratio: 0px; height: clamp(480px, calc(100svh - 300px), 560px) !important; } }   /* the frames set the row height; their aspect spacer no longer overflows the section */
+  /* the status pill: live dot, role and the company's logo */
+  .dive__copy .dive__kicker { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; background: rgb(255 255 255 / .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgb(43 36 32 / .08); box-shadow: 0 6px 20px rgb(120 90 70 / .14); font: 500 14px/1 var(--font-text); letter-spacing: 0; }
+  .dive__kicker img { height: 20px; width: auto; display: block; }
+  .dive__now { color: #2f8a4c; font-weight: 600; }
+  .dive__sep { width: 1px; height: 14px; background: rgb(43 36 32 / .2); }
+  .live { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #2fbf5b; }
+  .live::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #2fbf5b; animation: live 1.8s ease-out infinite; }
+  @keyframes live { from { transform: scale(1); opacity: .7; } to { transform: scale(3); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .live::after { animation: none; } }
+  @media (max-width: 639px) { .dive__copy .dive__kicker { font-size: 13px; gap: 8px; } .dive__sep, .dive__now { display: none; } }
+  /* the line above the name: editorial, italic serif between two fine rules, the company as its logo */
+  .dive__copy .dive__kicker { display: inline-flex; align-items: center; gap: 10px; padding: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0;
+    font: italic 400 24px/1 "Instrument Serif", Georgia, serif; letter-spacing: .01em; color: #3a302a; margin: 22px 0 0; gap: 12px; }
+  .dive__copy .dive__kicker img { height: 30px; width: auto; transform: translateY(3px); }
+  .dive__copy .dive__kicker { font: 400 26px/1 "Reddit Sans", system-ui, sans-serif !important; letter-spacing: -0.01em; color: #2b2420; gap: 10px; align-items: baseline; }
+  @media (max-width: 639px) { .dive__copy .dive__kicker { font-size: 18px; gap: 8px; } .dive__copy .dive__kicker img { height: 18px; } .dive__city, .dive__copy .dive__kicker::before, .dive__copy .dive__kicker::after { display: none; } }
+  /* the journey as four postcards, slightly tilted; a card straightens and lifts under the pointer */
+  .postcards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .pcard { border-radius: 24px; padding: 26px; min-height: 380px; display: grid; align-content: space-between; gap: 24px; box-shadow: 0 18px 44px rgb(120 90 70 / .16); transition: rotate .45s cubic-bezier(.16,1,.3,1), translate .45s cubic-bezier(.16,1,.3,1), box-shadow .45s; }
+  .pcard:nth-child(1) { background: linear-gradient(160deg, #f7dcc8, #fbf4ee); rotate: -2deg; }
+  .pcard:nth-child(2) { background: linear-gradient(160deg, #dcebf3, #fbf4ee); rotate: 1.5deg; translate: 0 18px; }
+  .pcard:nth-child(3) { background: linear-gradient(160deg, #dcefd9, #fbf4ee); rotate: -1deg; }
+  .pcard:nth-child(4) { background: linear-gradient(160deg, #f4d6e2, #fbf4ee); rotate: 2deg; translate: 0 18px; }
+  .pcard:hover { rotate: 0deg; translate: 0 -8px; box-shadow: 0 26px 60px rgb(120 90 70 / .24); }
+  .pcard__logo { height: 52px; width: auto; max-width: 70%; object-fit: contain; object-position: left center; }
+  .pcard__logo--wide { height: 34px; }
+  .pcard__logo--rubixe { height: 44px; }
+  .pcard__brand { display: flex; align-items: center; gap: 10px; font: 400 26px/1 "Instrument Serif", Georgia, serif; color: #2b2420; }
+  .pcard__brand .pcard__logo { height: 48px; }
+  .pcard__yr { font: 400 clamp(64px, 6.4vw, 104px)/.8 "Instrument Serif", Georgia, serif; margin: 0 0 12px; letter-spacing: -0.01em; }
+  .pcard h3 { font: italic 400 24px/1.1 "Instrument Serif", Georgia, serif; margin: 0 0 8px; }
+  .pcard p:not(.pcard__yr) { margin: 0; color: #5e524a; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 1023px) { .postcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pcard { min-height: 320px; } }
+  @media (max-width: 639px) { .postcards { gap: 14px; } .pcard { min-height: 0; padding: 18px; rotate: 0deg !important; translate: none !important; } .pcard__logo { height: 34px; } .pcard__logo--wide { height: 22px; } .pcard__logo--rubixe { height: 28px; } .pcard__brand { font-size: 17px; gap: 6px; } .pcard__brand .pcard__logo { height: 30px; } .pcard__yr { font-size: 48px; } .pcard h3 { font-size: 18px; } .pcard p:not(.pcard__yr) { font-size: 13px; } }
+  @media (prefers-reduced-motion: reduce) { .pcard { transition: none; } }
+  /* photo and video tiles: the picture stays clear; its title sits under it as a caption */
+  #life .grid.life { row-gap: 64px; }
+  .life .life__tile:is(.has-video, .has-photo) { overflow: visible; background: none; border: 0; padding: 0; box-shadow: none; }
+  .life .life__tile:is(.has-video, .has-photo) :is(.life__video, .life__photo) { border-radius: 22px; box-shadow: 0 12px 30px rgb(120 90 70 / .16); }
+  .life .life__tile:is(.has-video, .has-photo) .life__txt { position: absolute; left: 4px; right: 4px; top: calc(100% + 10px); width: auto; padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; }
+  .life .life__tile:is(.has-video, .has-photo) .life__txt :is(h3, .life__big) { color: #2b2420; font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .life .life__tile:is(.has-video, .has-photo) .life__txt p:not(.life__big) { display: none; }
+  .life__tile.has-video::before { z-index: 2; }
+  @media (max-width: 639px) { #life .grid.life { row-gap: 44px; } .life .life__tile:is(.has-video, .has-photo) .life__txt :is(h3, .life__big) { font-size: 17px; } }
+  /* the welcome screen (only when the browser blocks sound on landing) */
+  .welcome { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; cursor: pointer;
+    background: radial-gradient(ellipse at 50% 30%, rgb(255 236 200 / .95), transparent 55%), linear-gradient(#a9cdee, #f6dccb 60%, #9fc79a);
+    opacity: 0; transition: opacity .7s ease; }
+  .welcome.is-on { opacity: 1; }
+  .welcome__in { text-align: center; color: #2b2420; }
+  .welcome__hi { margin: 0 0 6px; font: italic 400 26px/1 "Instrument Serif", Georgia, serif; }
+  .welcome__name { margin: 0 0 28px; font: 400 clamp(52px, 9vw, 130px)/.9 "Instrument Serif", Georgia, serif; text-transform: uppercase; }
+  .welcome__tap { margin: 0; font: 500 15px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; animation: breathe 2.4s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: .45; } }
+  @media (prefers-reduced-motion: reduce) { .welcome__tap { animation: none; } }
+  /* Claude Paglu, the mascot above the name: walks, looks around, jumps, naps and talks (claude.js) */
+  .namewrap { position: relative; display: inline-block; }
+  .clawd { position: absolute; left: 0; top: -30px; width: 48px; height: 30px; z-index: 2; cursor: pointer; --face: 1; }
+  .clawd img { width: 100%; height: 100%; display: block; transform: scaleX(var(--face)); transition: transform .2s; filter: drop-shadow(0 3px 4px rgb(90 60 40 / .25)); }
+  @media (prefers-reduced-motion: reduce) { .clawd { left: auto; right: -8px; } }
+  @media (max-width: 639px) { .clawd { width: 34px; height: 21px; top: -22px; } }
+  /* Claude Hop: the mascot's mini game, in a pastel popup like the video viewer */
+  .game { width: min(680px, 94vw); padding: 14px; border: 1px solid rgb(255 255 255 / .5); border-radius: 28px; background: linear-gradient(160deg, rgb(247 220 200 / .95), rgb(214 230 243 / .95)); color: #2b2420; box-shadow: 0 40px 120px rgb(0 0 0 / .45); }
+  .game[open] { animation: pop .45s cubic-bezier(.16, 1, .3, 1); }
+  .game::backdrop { background: rgb(17 17 17 / .55); backdrop-filter: blur(8px); }
+  .game__head { display: flex; align-items: center; gap: 16px; padding: 2px 6px 12px; }
+  .game__title { margin: 0; font: 400 30px/1 "Instrument Serif", Georgia, serif; }
+  .game__stats { margin: 0 0 0 auto; font: 500 14px/1 var(--font-text); color: #5e524a; }
+  .game__stats b { color: #2b2420; font-weight: 600; }
+  .game__close { width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgb(43 36 32 / .1); color: #2b2420; font: 400 22px/1 var(--font-text); cursor: pointer; }
+  .game canvas { display: block; width: 100%; height: auto; border-radius: 18px; touch-action: manipulation; cursor: pointer; }
+  .game__hint { margin: 10px 6px 2px; font-size: 13px; color: #6e6158; }
+  /* Claude Paglu's moves (keyframes in paglu-moves.css) */
+  .clawd img { --f: var(--face); transform-origin: 50% 100%; }
+  .clawd[data-mode="walk"] img { animation: pm-walk .5s linear infinite; }
+  .clawd[data-mode="moon"] img { animation: pm-moon .9s ease-in-out infinite; }
+  .clawd[data-mode="sprint"] img { animation: pm-sprint .16s linear infinite; }
+  .clawd[data-mode="jump"] img { animation: pm-jump 1.3s cubic-bezier(.3,.7,.4,1); }
+  .clawd[data-mode="sleep"] img { animation: pm-nap 3s ease-in-out infinite; filter: saturate(.75) drop-shadow(0 3px 4px rgb(90 60 40 / .25)); }
+  .clawd[data-mode="punch"] img { animation: pm-punch 1s cubic-bezier(.2,.8,.3,1); }
+  .clawd[data-mode="box"] img { animation: pm-box 1.6s ease-in-out infinite; }
+  .clawd[data-mode="dance"] img { animation: pm-dance .9s ease-in-out infinite; }
+  .clawd[data-mode="lift"] img { animation: pm-squat 1.6s ease-in-out infinite; }
+  /* Claude Paglu's action moves */
+  /* phones and tablets: no forced screen heights, just even spacing between sections */
+  @media (max-width: 1023px) {
+    main > section.section:not([data-moment="pinned-chapters"]), footer.closing { min-height: 0 !important; height: auto !important; padding-top: 56px !important; padding-bottom: 16px !important; }
+    #projects .group { margin-bottom: 0 !important; } #projects .group + .grid { margin-top: 24px !important; }
+    footer.closing > .wrap { min-height: 0; gap: 64px; }
+    #tools .tools-row.fill { height: auto !important; }
+    #tools .tools-row > .frame { height: auto; }
+    #tools .tools-row > .tools-term { --ratio: 0px; height: 320px; }
+    #work .app.fill { height: 460px; }
+    @media (max-width: 639px) { #work .app.fill { height: 340px; } }
+  }
+  @media (max-width: 639px) {
+    section.hero.hero--dive { height: 100svh !important; }
+    .dive { --p: 0 !important; }
+    .dive__hint { display: none; }
+  }
+  /* the game on phones: a bigger world, a compact header, and two thumb buttons */
+  @media (max-width: 639px) {
+    .game { width: 96vw; padding: 10px; border-radius: 22px; }
+    .game__head { flex-wrap: wrap; gap: 6px 12px; padding: 2px 4px 10px; }
+    .game__title { font-size: 22px; flex: 1 1 auto; }
+    .game__stats { order: 3; flex-basis: 100%; margin: 0; }
+    .game__hint { display: none; }
+  }
+  /* a short nudge after landing: the record pulses and a small bubble asks for a tap (browsers need one before any sound) */
+  .soundtrack { position: fixed; }
+  .soundtrack__hint { position: absolute; left: 64px; bottom: 9px; white-space: nowrap; padding: 9px 14px; border-radius: 999px; background: #2b2420; color: #fbf4ee; font: 500 14px/1 var(--font-text); box-shadow: 0 8px 24px rgb(120 90 70 / .25);
+    opacity: 0; translate: -6px 0; pointer-events: none; transition: opacity .4s, translate .4s; }
+  .soundtrack__hint::before { content: ""; position: absolute; left: -5px; top: 50%; width: 10px; height: 10px; background: inherit; transform: translateY(-50%) rotate(45deg); border-radius: 2px; }
+  .soundtrack.is-nudge .soundtrack__hint { opacity: 1; translate: 0 0; }
+  .soundtrack.is-nudge .soundtrack__btn::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #e8865a; animation: nudge 1.4s ease-out infinite; pointer-events: none; }
+  @keyframes nudge { from { transform: scale(1); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .soundtrack.is-nudge .soundtrack__btn::after { animation: none; } }
+  /* Tools: Good Claude vs Bad Claude on the logo grid (story in the script at the end of the page) */
+  #tools .tool-paglu { position: absolute; left: 0; top: 0; width: 40px; height: 25px; z-index: 3; pointer-events: none; transition: translate .42s cubic-bezier(.4,0,.6,1); }
+  #tools .tool-paglu[hidden] { display: none; }
+  #tools .tool-paglu img { width: 100%; height: 100%; display: block; object-fit: contain; transform: scaleX(var(--f, 1)); transform-origin: 50% 100%; filter: drop-shadow(0 3px 3px rgb(60 70 90 / .25)); }
+  #tools .tool-paglu.is-bad img { filter: hue-rotate(-28deg) saturate(1.9) brightness(.78) drop-shadow(0 0 2px rgb(200 30 40 / .45)) drop-shadow(0 3px 3px rgb(60 20 30 / .3)); }
+  #tools .tool-paglu.tool-ref { z-index: 4; }
+  #tools .tool-paglu.air img { animation: tp-hop .42s ease-out; }
+  #tools .tool-paglu[data-mode="punch"] img { animation: pm-punch .55s cubic-bezier(.2,.8,.3,1) 2; }
+  #tools .tool-paglu[data-mode="guard"] img { animation: tp-guard .6s ease-in-out infinite; }
+  #tools .tool-paglu[data-mode="jab"] img { animation: tp-jab .45s cubic-bezier(.2,.8,.3,1); }
+  #tools .tool-paglu[data-mode="hurt"] img { animation: tp-hurt .45s ease-out; }
+  #tools .tool-paglu[data-mode="dodge"] img { animation: tp-dodge .45s ease-in-out; }
+  #tools .tool-paglu[data-mode="ko"] img { animation: tp-ko .6s cubic-bezier(.2,.8,.3,1) forwards; }
+  #tools .tool-paglu[data-mode="flat"] img { animation: tp-flat .25s ease-out forwards; }
+  #tools .tool-paglu[data-mode="fly"] img { animation: tp-spin .8s linear; }
+  #tools .tool-paglu[data-mode="dizzy"] img { animation: pm-look 1.2s ease-out; }
+  #tools .tool-paglu[data-mode="gloat"] img { animation: pm-dance .45s ease-in-out 2; }
+  #tools .tool-paglu[data-mode="plead"] img { animation: tp-plead .55s ease-in-out infinite; }
+  #tools .tool-paglu[data-mode="sulk"] img { animation: tp-sulk 1.4s ease-in-out infinite; }
+  #tools .tool-paglu[data-mode="nod"] img { animation: tp-nod .35s ease-in-out 2; }
+  #tools .tools .ic-tile { overflow: visible; }
+  #tools .tools .ic-tile.is-squash { animation: tp-squash .35s ease-out; }
+  #tools .tools .ic-tile.is-hit { animation: tp-shake .28s ease-in-out; }
+  #tools .tools .ic-tile img.is-win { transform-origin: 50% 100%; animation: pm-dance .8s ease-in-out 2; }
+  #tools .tools .ic-tile img.is-out { opacity: 0; }
+  @keyframes tp-hop { 0% { translate: 0 0; scale: 1.15 .8; } 45% { translate: 0 -26px; scale: .9 1.12; } 100% { translate: 0 0; scale: 1 1; } }
+  @keyframes tp-guard { 0%, 100% { translate: 0 0; scale: 1 1; } 50% { translate: 0 -2px; scale: .97 1.04; } }
+  @keyframes tp-jab { 0% { translate: 0 0; } 30% { translate: calc(var(--f, 1) * -4px) 0; scale: .92 1.05; } 55% { translate: calc(var(--f, 1) * 12px) 0; scale: 1.25 .88; } 100% { translate: 0 0; scale: 1 1; } }
+  @keyframes tp-hurt { 0% { translate: 0 0; } 35% { translate: calc(var(--f, 1) * -10px) -3px; rotate: calc(var(--f, 1) * -16deg); scale: .9 1.05; } 100% { translate: 0 0; rotate: 0deg; } }
+  @keyframes tp-dodge { 0%, 100% { translate: 0 0; scale: 1 1; } 45% { translate: calc(var(--f, 1) * -6px) 4px; scale: 1.15 .7; rotate: calc(var(--f, 1) * -8deg); } }
+  @keyframes tp-ko { 0% { translate: 0 0; } 25% { translate: calc(var(--f, 1) * -6px) 0; scale: .88 1.1; } 50% { translate: calc(var(--f, 1) * 16px) -4px; scale: 1.35 .85; rotate: calc(var(--f, 1) * 10deg); } 100% { translate: 0 0; scale: 1 1; rotate: 0deg; } }
+  @keyframes tp-flat { to { scale: 1.4 .4; } }
+  @keyframes tp-spin { to { rotate: 720deg; } }
+  @keyframes tp-plead { 0%, 100% { translate: 0 0; scale: 1 1; } 30% { translate: 0 -7px; scale: .94 1.06; } 60% { translate: 0 0; scale: 1.06 .94; } }
+  @keyframes tp-sulk { 0%, 100% { rotate: calc(var(--f, 1) * -6deg); scale: 1.04 .94; } 50% { rotate: calc(var(--f, 1) * 4deg); scale: 1 1; } }
+  @keyframes tp-nod { 50% { scale: 1.08 .82; } }
+  @keyframes tp-squash { 30% { transform: scale(1.08, .86) translateY(3px); } 70% { transform: scale(.97, 1.04); } }
+  @keyframes tp-shake { 25% { transform: translateX(-4px) rotate(-6deg); } 75% { transform: translateX(4px) rotate(6deg); } }
+  /* no pause discs on the card loops: the animations always play */
+  .loop-pause { display: none !important; }
+  /* the soundtrack: a hidden player and one small speaker icon at the bottom left that mutes it */
+  .soundtrack { position: fixed; left: 24px; bottom: 24px; z-index: 20; }
+  .soundtrack__old-hidden { position: fixed; left: -10000px; top: 0; width: 300px; height: 80px; opacity: 0; pointer-events: none; }
+  .soundtrack__btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .14); background: rgb(28 28 28 / .9); color: var(--ink); cursor: pointer; transition: transform .15s, background .15s; }
+  .soundtrack__btn:hover { background: #262626; transform: translateY(-1px); }
+  .soundtrack__btn:active { transform: translateY(1px); }
+  .soundtrack__eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+  .soundtrack__eq i { width: 3px; height: 3px; background: var(--muted); border-radius: 1px; }
+  .soundtrack.is-on .soundtrack__eq i { background: #1ed760; animation: eq .9s ease-in-out infinite alternate; }
+  .soundtrack__eq i:nth-child(2) { animation-delay: .3s; } .soundtrack__eq i:nth-child(3) { animation-delay: .6s; }
+  @keyframes eq { from { height: 3px; } to { height: 14px; } }
+  @media (prefers-reduced-motion: reduce) { .soundtrack.is-on .soundtrack__eq i { animation: none; height: 10px; } }
+  @media (max-width: 639px) { .soundtrack { left: 12px; bottom: 12px; } }
+  /* the now-playing card: the official video, small and visible while the song plays */
+  .soundtrack { display: grid; gap: 10px; justify-items: start; }
+  .soundtrack__card { order: -1; width: 240px; padding: 8px; border-radius: 20px; background: rgb(255 255 255 / .82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    box-shadow: 0 14px 40px rgb(120 90 70 / .22); transform-origin: 0 100%; transition: transform .45s cubic-bezier(.16,1,.3,1), opacity .3s; }
+  .soundtrack .soundtrack__card { position: fixed; left: -10000px; top: 0; opacity: 0; pointer-events: none; } /* the player plays hidden; only the round button shows */
+  .soundtrack__frame { width: 224px; height: 200px; border-radius: 14px; overflow: hidden; background: #111; }
+  .soundtrack__frame iframe, .soundtrack__frame > div { width: 224px !important; height: 200px !important; display: block; }
+  .soundtrack__now { margin: 8px 4px 2px; display: grid; gap: 2px; font: 400 14px/1.2 var(--font-text); color: #6e6158; }
+  .soundtrack__now b { font: 400 20px/1 "Instrument Serif", Georgia, serif; color: #2b2420; }
+  @media (max-width: 639px) { .soundtrack__card { width: 200px; } .soundtrack__frame, .soundtrack__frame iframe, .soundtrack__frame > div { width: 200px !important; height: 200px !important; } }
+  /* the music button: a small vinyl that spins while the song plays */
+  .soundtrack .soundtrack__btn { position: relative; width: 52px; height: 52px; padding: 4px; border-radius: 50%; background: rgb(255 255 255 / .9); border: 1px solid rgb(43 36 32 / .1); box-shadow: 0 8px 24px rgb(120 90 70 / .25); }
+  .vinyl { width: 100%; height: 100%; display: block; animation: vinyl 3.2s linear infinite; animation-play-state: paused; }
+  .soundtrack.is-on .vinyl { animation-play-state: running; }
+  @keyframes vinyl { to { transform: rotate(360deg); } }
+  .vinyl__play { position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; padding: 4px; border-radius: 50%; background: rgb(43 36 32 / .55); transition: opacity .25s; }
+  .soundtrack.is-on .vinyl__play { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .vinyl { animation: none; } }
+  /* the app frame recipe (sections-library.md, app-frame) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+  #projects .panel { --p-h: 272px; }
+  /* the Spotify player inside each journey chapter's visual */
+  .song { width: 100%; max-width: 520px; height: 352px; border: 0; border-radius: 12px; display: block; }
+  @media (max-width: 639px) {
+    .song { height: 80px; }
+    #journey .mo-pc__visual--lit { aspect-ratio: auto; padding: 12px; }
+    #projects .panel { --p-h: 180px; }
+    #projects .card p { display: none; }
+  }
+  /* the tool grid (integrations-grid, big grid) */
+  .tools-row > .frame { height: 100%; }
+  .tools-term .stage { position: absolute; inset: 0; }
+  .tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--s-5); padding: var(--s-7); }
+  .tools > div { display: grid; justify-items: start; gap: var(--s-3); }
+  /* twenty tools: five across, smaller tiles, so the grid still fits its frame */
+  #tools .tools { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); padding: var(--s-6); align-content: center; }
+  #tools .tools > div { gap: var(--s-2); }
+  #tools .tools .ic-tile { --tile: 56px; }
+  #tools .tools .ic { max-width: 34px; max-height: 34px; }
+  #tools .tools .ic-wide { max-width: 46px; max-height: none; width: 46px; height: auto; }
+  #tools .tools .t-label { font-size: 13px; line-height: 1.2; }
+  
+  @media (max-width: 639px) { #tools .tools { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: var(--s-5); gap: var(--s-4) var(--s-3); } #tools .tools .ic-tile { --tile: 52px; } #tools .tools .t-label { font-size: 12px; } }
+  /* the goals under the statement */
+  #goals .rows { margin-top: var(--s-8); }
+</style>
+</head>
+<body>
+<!-- type: software (a machine-learning engineer's portfolio; AI subject, so tech allowances)
+     deal: hero dive (a painted landscape that shrinks into a card on scroll; reference findmyforce.com), nav nav-mega, close close-type, footer footer-statement, rhythm space, buttons pill, mark dots, ground sky, effect grain-gradient (card grounds of #projects)
+     moments: pinned-chapters in #journey (the client's request: the journey told as chapters, each with its song), letters-assemble in #goals (dealt) -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Shubham Yadav</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#work">Work <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Language models</p>
+              <a href="#work">Chintan GPT<span>Llama 3.2 that reasons first</span></a>
+              <a href="#projects">Ask AI for YouTube<span>Answers about any video</span></a>
+              <a href="#projects">Thoughtful chat<span>Gemini chat in Streamlit</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Classic ML</p>
+              <a href="#projects">Personality model<span>Classifier at 99% accuracy</span></a>
+              <a href="#projects">Flight fares<span>Price forecasts from Rubixe</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#projects">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="#journey">Journey</a></div>
+      <div class="nav__item"><a class="nav__link" href="#life">Life</a></div>
+      <div class="nav__item"><a class="nav__link" href="#tools">Tools</a></div>
+      <div class="nav__item"><a class="nav__link" href="#goals">Goals</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="resume.pdf" download>Get my CV</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--dive" aria-labelledby="hero-h">
+    <div class="dive">
+      <div class="dive__frame">
+        <div class="land" aria-hidden="true">
+          <svg class="land__sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9cdee"/><stop offset=".55" stop-color="#f6dccb"/><stop offset="1" stop-color="#f9c9a8"/></linearGradient>
+            <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc8e8"/><stop offset="1" stop-color="#5f9ccf"/></linearGradient>
+            <filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+            <filter id="b4"><feGaussianBlur stdDeviation="4"/></filter>
+            <filter id="b1"><feGaussianBlur stdDeviation="1.2"/></filter>
+            <filter id="paint"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter>
+          </defs><rect width="1600" height="900" fill="url(#sky)"/></svg>
+          <svg class="land__l1" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9cdee"/><stop offset=".55" stop-color="#f6dccb"/><stop offset="1" stop-color="#f9c9a8"/></linearGradient>
+            <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc8e8"/><stop offset="1" stop-color="#5f9ccf"/></linearGradient>
+            <filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+            <filter id="b4"><feGaussianBlur stdDeviation="4"/></filter>
+            <filter id="b1"><feGaussianBlur stdDeviation="1.2"/></filter>
+            <filter id="paint"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter>
+          </defs><g filter="url(#b8)"><path d="M0 560 C200 470 380 520 560 480 S900 430 1100 490 1400 450 1600 500 V900 H0Z" fill="#c9d9e6"/></g></svg>
+          <svg class="land__l2" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9cdee"/><stop offset=".55" stop-color="#f6dccb"/><stop offset="1" stop-color="#f9c9a8"/></linearGradient>
+            <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc8e8"/><stop offset="1" stop-color="#5f9ccf"/></linearGradient>
+            <filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+            <filter id="b4"><feGaussianBlur stdDeviation="4"/></filter>
+            <filter id="b1"><feGaussianBlur stdDeviation="1.2"/></filter>
+            <filter id="paint"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter>
+          </defs><g filter="url(#b4)"><path d="M0 610 C240 540 420 600 700 560 S1150 520 1600 590 V900 H0Z" fill="#b5d3b0"/><g filter="url(#b4)"><path d="M29 584 l-4 42 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="18" cy="562" r="19" fill="#f28b82"/><circle cx="18" cy="562" r="17" fill="#f28b82"/><circle cx="28" cy="553" r="17" fill="#f28b82"/><circle cx="27" cy="568" r="17" fill="#f28b82"/><path d="M150 605 l-4 47 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="152" cy="578" r="26" fill="#f6ae6b"/><circle cx="136" cy="588" r="21" fill="#f6ae6b"/><circle cx="139" cy="571" r="21" fill="#f6ae6b"/><circle cx="160" cy="573" r="23" fill="#f6ae6b"/><path d="M302 592 l-4 40 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="290" cy="562" r="17" fill="#f7d27a"/><circle cx="306" cy="569" r="18" fill="#f7d27a"/><circle cx="304" cy="570" r="18" fill="#f7d27a"/><circle cx="309" cy="575" r="17" fill="#f7d27a"/><path d="M424 601 l-4 46 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="431" cy="571" r="26" fill="#9fd39a"/><circle cx="413" cy="574" r="24" fill="#9fd39a"/><circle cx="414" cy="576" r="18" fill="#9fd39a"/><circle cx="429" cy="582" r="23" fill="#9fd39a"/><path d="M569 591 l-4 42 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="572" cy="570" r="20" fill="#6fc3b8"/><circle cx="578" cy="577" r="20" fill="#6fc3b8"/><circle cx="574" cy="559" r="22" fill="#6fc3b8"/><circle cx="573" cy="578" r="23" fill="#6fc3b8"/><path d="M660 593 l-4 42 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="648" cy="570" r="18" fill="#7fb3e6"/><circle cx="650" cy="562" r="22" fill="#7fb3e6"/><circle cx="650" cy="566" r="19" fill="#7fb3e6"/><circle cx="670" cy="562" r="20" fill="#7fb3e6"/><path d="M803 614 l-4 45 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="813" cy="586" r="21" fill="#f4a3b8"/><circle cx="799" cy="599" r="25" fill="#f4a3b8"/><circle cx="793" cy="583" r="19" fill="#f4a3b8"/><circle cx="795" cy="590" r="22" fill="#f4a3b8"/><path d="M912 576 l-4 38 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="909" cy="557" r="21" fill="#f28b82"/><circle cx="917" cy="556" r="19" fill="#f28b82"/><circle cx="917" cy="548" r="21" fill="#f28b82"/><circle cx="919" cy="563" r="20" fill="#f28b82"/><path d="M1047 590 l-4 33 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="1050" cy="565" r="13" fill="#f6ae6b"/><circle cx="1041" cy="567" r="15" fill="#f6ae6b"/><circle cx="1038" cy="564" r="14" fill="#f6ae6b"/><circle cx="1039" cy="570" r="13" fill="#f6ae6b"/><path d="M1202 599 l-4 33 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="1197" cy="578" r="15" fill="#f7d27a"/><circle cx="1194" cy="587" r="19" fill="#f7d27a"/><circle cx="1202" cy="581" r="14" fill="#f7d27a"/><circle cx="1194" cy="578" r="15" fill="#f7d27a"/><path d="M1326 580 l-4 31 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="1335" cy="564" r="13" fill="#9fd39a"/><circle cx="1327" cy="556" r="15" fill="#9fd39a"/><circle cx="1336" cy="569" r="16" fill="#9fd39a"/><circle cx="1322" cy="561" r="13" fill="#9fd39a"/><path d="M1450 600 l-4 44 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="1445" cy="571" r="24" fill="#6fc3b8"/><circle cx="1463" cy="584" r="24" fill="#6fc3b8"/><circle cx="1459" cy="582" r="19" fill="#6fc3b8"/><circle cx="1450" cy="573" r="17" fill="#6fc3b8"/></g></g></svg>
+          <svg class="land__l3" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9cdee"/><stop offset=".55" stop-color="#f6dccb"/><stop offset="1" stop-color="#f9c9a8"/></linearGradient>
+            <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc8e8"/><stop offset="1" stop-color="#5f9ccf"/></linearGradient>
+            <filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+            <filter id="b4"><feGaussianBlur stdDeviation="4"/></filter>
+            <filter id="b1"><feGaussianBlur stdDeviation="1.2"/></filter>
+            <filter id="paint"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter>
+          </defs><g><path d="M0 690 C300 640 560 700 800 670 S1300 640 1600 690 V900 H0Z" fill="#94c48d"/>
+            <ellipse cx="800" cy="745" rx="380" ry="58" fill="url(#lake)"/><g filter="url(#b1)"><path d="M12 682 l-4 66 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="20" cy="662" r="31" fill="#f4a3b8"/><circle cx="30" cy="663" r="37" fill="#f4a3b8"/><circle cx="6" cy="638" r="29" fill="#f4a3b8"/><circle cx="-1" cy="637" r="33" fill="#f4a3b8"/><path d="M233 713 l-4 72 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="240" cy="685" r="29" fill="#7fb3e6"/><circle cx="240" cy="689" r="38" fill="#7fb3e6"/><circle cx="245" cy="673" r="31" fill="#7fb3e6"/><circle cx="246" cy="668" r="39" fill="#7fb3e6"/><path d="M406 690 l-4 70 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="426" cy="660" r="30" fill="#6fc3b8"/><circle cx="389" cy="640" r="39" fill="#6fc3b8"/><circle cx="420" cy="640" r="38" fill="#6fc3b8"/><circle cx="428" cy="658" r="32" fill="#6fc3b8"/><path d="M550 672 l-4 59 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="568" cy="645" r="29" fill="#9fd39a"/><circle cx="566" cy="638" r="32" fill="#9fd39a"/><circle cx="562" cy="632" r="26" fill="#9fd39a"/><circle cx="542" cy="633" r="29" fill="#9fd39a"/><path d="M701 688 l-4 62 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="718" cy="650" r="30" fill="#f7d27a"/><circle cx="704" cy="667" r="29" fill="#f7d27a"/><circle cx="718" cy="654" r="30" fill="#f7d27a"/><circle cx="702" cy="639" r="29" fill="#f7d27a"/><path d="M865 675 l-4 81 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="848" cy="630" r="42" fill="#f6ae6b"/><circle cx="868" cy="624" r="39" fill="#f6ae6b"/><circle cx="868" cy="643" r="33" fill="#f6ae6b"/><circle cx="869" cy="621" r="36" fill="#f6ae6b"/><path d="M1070 697 l-4 75 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="1082" cy="673" r="35" fill="#f28b82"/><circle cx="1075" cy="658" r="36" fill="#f28b82"/><circle cx="1079" cy="656" r="36" fill="#f28b82"/><circle cx="1069" cy="674" r="39" fill="#f28b82"/><path d="M1245 715 l-4 66 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="1247" cy="695" r="36" fill="#f4a3b8"/><circle cx="1229" cy="668" r="31" fill="#f4a3b8"/><circle cx="1227" cy="671" r="27" fill="#f4a3b8"/><circle cx="1252" cy="689" r="37" fill="#f4a3b8"/><path d="M1370 709 l-4 77 h8 z" fill="#8a5a44" opacity=".8"/><circle cx="1353" cy="682" r="44" fill="#7fb3e6"/><circle cx="1356" cy="685" r="36" fill="#7fb3e6"/><circle cx="1370" cy="686" r="42" fill="#7fb3e6"/><circle cx="1354" cy="665" r="37" fill="#7fb3e6"/></g></g></svg>
+          <svg class="land__l4" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9cdee"/><stop offset=".55" stop-color="#f6dccb"/><stop offset="1" stop-color="#f9c9a8"/></linearGradient>
+            <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc8e8"/><stop offset="1" stop-color="#5f9ccf"/></linearGradient>
+            <filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+            <filter id="b4"><feGaussianBlur stdDeviation="4"/></filter>
+            <filter id="b1"><feGaussianBlur stdDeviation="1.2"/></filter>
+            <filter id="paint"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter>
+          </defs><g><path d="M0 820 C260 770 520 830 800 800 S1300 770 1600 820 V900 H0Z" fill="#6fae74"/>
+            <g fill="#f7c6d0"><circle cx="180" cy="830" r="6"/><circle cx="420" cy="845" r="5"/><circle cx="1180" cy="835" r="6"/><circle cx="1420" cy="848" r="5"/></g>
+            <g fill="#fff3b0"><circle cx="300" cy="850" r="4"/><circle cx="980" cy="852" r="5"/><circle cx="1300" cy="842" r="4"/></g></g></svg>
+          </div>
+        <div class="dive__sun" aria-hidden="true"></div>
+        <div class="dive__copy">
+          <div class="namewrap"><h1 id="hero-h">Shubham Yadav,<br>AI engineer</h1><span class="clawd" role="button" tabindex="0" aria-label="Play Claude Hop" title="Claude Paglu wants to play"><img src="assets/icons/claude-code.svg" alt="" width="48" height="30"></span></div>
+          <p class="dive__kicker">Building agents at <img src="assets/logos/bradsol-word.png" alt="Bradsol" width="128" height="30"></p>
+          <p class="dive__lead">I build LLM agents and RAG pipelines, and ship them to production.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#work">See my work<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+        </div>
+      </div>
+      <p class="dive__hint" aria-hidden="true">Scroll</p>
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="work-h" class="span-6">Chintan GPT, my reasoning model</h2>
+        <div class="span-6 start-7 stack-4">
+          <p>I fine-tuned Llama 3.2 with Unsloth and QLoRA to think step by step before it answers, the way DeepSeek R1 does.</p>
+          <a class="link" href="https://github.com/shubshub-bol/chintan_gpt" target="_blank" rel="noopener">See the code on GitHub</a>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="Chintan GPT: a list of test prompts beside one answer with its reasoning" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Open" data-work="Thinking" data-done="Answered">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Chintan GPT <i>/</i> <b>Eval prompts</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Prompts<em>48</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Running<em>2</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Passed</span>
+                <span class="ui-win__label">Sets</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Math</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Logic</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Code</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Set</span><span>Prompt</span><span>Status</span><span>Time</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">MA</span><span class="ui-win__who">Math</span><span class="ui-win__sub">Is 1,001 a prime number?</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">now</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">LO</span><span class="ui-win__who">Logic</span><span class="ui-win__sub">Three boxes, one label is true</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">1m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">CO</span><span class="ui-win__who">Code</span><span class="ui-win__sub">Reverse a linked list in place</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">2m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">MA</span><span class="ui-win__who">Math</span><span class="ui-win__sub">Train leaves at 9:40, 84 km/h</span><span class="ui-win__st is-done" data-st>Answered</span><span class="ui-win__age">4m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">LO</span><span class="ui-win__who">Logic</span><span class="ui-win__sub">Who owns the zebra?</span><span class="ui-win__st is-done" data-st>Answered</span><span class="ui-win__age">6m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">CO</span><span class="ui-win__who">Code</span><span class="ui-win__sub">Find the bug in binary search</span><span class="ui-win__st is-done" data-st>Answered</span><span class="ui-win__age">9m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">MA</span><span class="ui-win__who">Math</span><span class="ui-win__sub">Sum of the first 50 odd numbers</span><span class="ui-win__st is-done" data-st>Answered</span><span class="ui-win__age">12m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">LO</span><span class="ui-win__who">Logic</span><span class="ui-win__sub">Two doors, one guard lies</span><span class="ui-win__st is-done" data-st>Answered</span><span class="ui-win__age">15m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">CO</span><span class="ui-win__who">Code</span><span class="ui-win__sub">SQL: second highest salary</span><span class="ui-win__st is-done" data-st>Answered</span><span class="ui-win__age">19m</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-panel ui-chat" data-ui="chat">
+            <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Chintan GPT</div><span class="ui-chat__online">Llama 3.2 3B · QLoRA</span><span class="ui-spacer"></span></div>
+            <div class="ui-chat__body">
+              <div class="ui-chat__day">Eval run 14</div>
+              <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">Is 1,001 a prime number?</span></div>
+              <div class="ui-msg ui-msg--bot" data-chat-a>
+                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                <span class="ui-msg__col">
+                  <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-chat__answer">It is odd and its digits sum to 2, so 2 and 3 fail. 7 × 143 = 1,001, and 143 = 11 × 13. <b>No: 1,001 = 7 × 11 × 13.</b></span>
+                  <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>4 reasoning steps</span></span>
+                </span>
+              </div>
+            </div>
+            <div class="ui-chat__input"><span class="ui-chat__ph">Ask a question</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="projects-h">Four more projects. <span class="muted">LLMs and classic ML.</span></h2>
+        </div>
+        <div class="grid">
+          <a class="card card--row card--link span-6" href="https://github.com/shubshub-bol/Integrating-AI-feature-in-youtube-chrome-extension-" target="_blank" rel="noopener">
+            <h3>Answers questions about any YouTube video</h3>
+            <p>A Chrome extension that runs RAG in the browser on the transcript with Gemini, in about 500 ms.</p>
+            <div class="panel panel--flush" data-fx="grain-gradient" data-fx-seed="21" data-fx-params='{"drift":0}'>
+              <div class="stage stage--fade-b"><div class="at-rise fit to-edge" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:48px">
+                <div class="ui ui-panel ui-search" data-ui="search">
+                  <div class="ui-search__field">
+                    <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+                    <span class="ui-search__q"><span data-search-q>where is attention explained</span><i class="ui-search__caret"></i></span>
+                    <kbd class="ui-search__kbd">Ctrl K</kbd>
+                  </div>
+                  <div class="ui-search__group">In this video</div>
+                  <ul class="ui-search__list" data-search-list>
+                    <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-search__t"><b>Attention</b> as a library lookup</span><span class="ui-search__m">14:32</span></li>
+                    <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-search__t">Queries, keys and values</span><span class="ui-search__m">16:05</span></li>
+                    <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-search__t">Multi-head <b>attention</b></span><span class="ui-search__m">21:48</span></li>
+                  </ul>
+                  <div class="ui-search__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move</span><span><kbd>Enter</kbd> to jump</span></div>
+                </div>
+              </div></div>
+            </div>
+          </a>
+          <a class="card card--row card--link span-6" href="https://github.com/shubshub-bol/thoughtful-chat-bot-" target="_blank" rel="noopener">
+            <h3>Chats with Gemini in a Streamlit app</h3>
+            <p>A chat assistant with its own interface, memory of the conversation and streamed answers.</p>
+            <div class="panel panel--flush" data-fx="grain-gradient" data-fx-seed="34" data-fx-params='{"drift":0}'>
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:32px;--ay-sm:32px" data-ui-loop>
+                <div class="ui ui-panel ui-term" data-ui="terminal-run">
+                  <div class="ui-term__head">
+                    <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="ui-term__title">thoughtful-chat</span>
+                    <span class="ui-meta">bash</span>
+                    <span class="ui-spacer"></span>
+                  </div>
+                  <div class="ui-term__screen" data-term-screen>
+                    <div class="ui-term__track" data-term-track>
+                      <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/thoughtful-chat</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>streamlit run app</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">gemini-1.5-flash loaded</span><span class="ui-term__n">key ok</span><span class="ui-term__t">310ms</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">session memory ready</span><span class="ui-term__n">20 turns</span><span class="ui-term__t">12ms</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">streaming on</span><span class="ui-term__n">tokens</span><span class="ui-term__t">4ms</span></div>
+                      <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Running</b><span class="ui-term__dim">on localhost:8501</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="grid">
+        <a class="card card--row card--link span-6" href="https://github.com/shubshub-bol/personality_predication_model" target="_blank" rel="noopener">
+          <h3>Predicts personality from behaviour</h3>
+          <p>A scikit-learn classifier on behavioural features that scores 99% accuracy on held-out data.</p>
+          <div class="panel panel--flush" data-fx="grain-gradient" data-fx-seed="55" data-fx-params='{"drift":0}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit to-edge" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:48px">
+              <div class="ui ui-panel ui-stat" data-ui="stat" data-from="91" data-to="99" data-suffix="%">
+                <div class="ui-stat__head">
+                  <div class="ui-stat__top">
+                    <span class="ui-stat__label">Accuracy on held-out data</span>
+                    <span class="ui-stat__range">Random forest</span>
+                  </div>
+                  <div class="ui-stat__line">
+                    <span class="ui-stat__num" data-stat-num>99%</span>
+                    <span class="ui-stat__sub">after feature tuning</span>
+                  </div>
+                </div>
+                <div class="ui-stat__chart">
+                  <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
+                    <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
+                    <g class="ui-stat__bars"><rect rx="3" x="0" y="52" width="21" height="68"/><rect rx="3" x="29" y="47" width="21" height="73"/><rect rx="3" x="58" y="44" width="21" height="76"/><rect rx="3" x="87" y="40" width="21" height="80"/><rect rx="3" x="117" y="37" width="21" height="83"/><rect rx="3" x="146" y="33" width="21" height="87"/><rect rx="3" x="175" y="30" width="21" height="90"/><rect rx="3" x="204" y="27" width="21" height="93"/><rect rx="3" x="233" y="24" width="21" height="96"/><rect rx="3" x="262" y="22" width="21" height="98"/><rect rx="3" x="291" y="20" width="21" height="100"/><rect rx="3" x="321" y="18" width="21" height="102"/><rect rx="3" x="350" y="17" width="21" height="103"/><rect rx="3" x="379" y="16" width="21" height="104"/></g>
+                  </svg>
+                  <div class="ui-stat__axis" aria-hidden="true"><span>Baseline</span><span>Tuned</span><span>Final</span></div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </a>
+        <a class="card card--row card--link span-6" href="https://github.com/shubshub-bol/FlightFarePred" target="_blank" rel="noopener">
+          <h3>Forecasts flight fares before booking</h3>
+          <p>A regression model built at Rubixe that predicts a fare from the route, airline and days left.</p>
+          <div class="panel panel--flush" data-fx="grain-gradient" data-fx-seed="89" data-fx-params='{"drift":0}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Delhi to Mumbai, 21 days out<time>now</time></span><span class="ui-note__body">Predicted fare ₹4,860, likely to rise</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Book</span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Bengaluru to Kolkata<time>2m</time></span><span class="ui-note__body">Predicted fare ₹6,120, wait a week</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Chennai to Delhi<time>5m</time></span><span class="ui-note__body">Predicted fare ₹5,390, stable</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+    <section class="section" id="journey" aria-labelledby="journey-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="journey-h">My journey so far</h2></div>
+      <ol class="postcards">
+        <li class="pcard"><span class="pcard__brand"><img class="pcard__logo" src="assets/logos/bansal.png" alt="" loading="lazy"><span>Bansal Institute</span></span><div><p class="pcard__yr">2018</p><h3>B.Tech in electronics, Bhopal</h3><p>Bansal Institute of Science and Technology, CGPA 8.6. Then a Datamites data science course, grade A.</p></div></li>
+        <li class="pcard"><span class="pcard__brand"><img class="pcard__logo" src="assets/logos/rubixe.png" alt="" loading="lazy"><span>Rubixe AI</span></span><div><p class="pcard__yr">2025</p><h3>Data science intern, Rubixe AI</h3><p>Monitoring models in production, root-causing serving incidents and writing runbooks in Bengaluru.</p></div></li>
+        <li class="pcard"><img class="pcard__logo pcard__logo--wide" src="assets/logos/trinity.png" alt="Trinity Mobility" loading="lazy"><div><p class="pcard__yr">2026</p><h3>AI engineer intern, Trinity Mobility</h3><p>A real-time voice agent for emergency calls, speech to LLM to speech on LiveKit and Ollama.</p></div></li>
+        <li class="pcard"><img class="pcard__logo pcard__logo--wide" src="assets/logos/bradsol-word.png" alt="Bradsol" loading="lazy"><div><p class="pcard__yr">Now</p><h3>Agentic AI developer, Bradsol</h3><p>An HR policy RAG agent and an autonomous telecom billing agent, both in production in Hyderabad.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="life" style="--hm: 2" aria-labelledby="life-h">
+    <div class="wrap">
+        <div class="section-head"><h2 id="life-h">Beyond code. <span class="muted">What I do when the laptop is shut.</span></h2></div>
+        <div class="grid life">
+          <article class="card life__tile span-3 life__run has-photo">
+            <video class="life__video" data-video="assets/video/marathon.mp4" data-shape="wide" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <img class="life__photo" src="assets/photos/marathon.jpg" alt="Two marathon medals on the grass between two pairs of running shoes" width="1000" height="2206" loading="lazy" data-source="client" data-subject="Shubham's marathon medals">
+            <div class="life__txt"><p class="life__big">2 marathons</p><p>Two races, two medals. Long runs are where I plan my next project.</p></div>
+          </article>
+          <article class="card life__tile span-3 life__box">
+            <video class="life__video" data-video="assets/video/boxing.mp4" data-shape="tall" data-full="assets/video/boxing-full.mp4" poster="assets/video/boxing.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <div class="bag" aria-hidden="true"><span class="bag__chain"></span><span class="bag__body"></span></div>
+            <div class="life__txt"><h3>Boxing, every week</h3><p>Footwork, focus and taking a hit without losing the plan.</p></div>
+          </article>
+        <article class="card life__tile span-3 life__gym">
+            <video class="life__video" data-video="assets/video/gym.mp4" data-shape="tall" data-full="assets/video/gym-full.mp4" poster="assets/video/gym.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <div class="life__txt"><h3>Lifts heavy</h3><p>Deadlift day. The bar does not care how the model trained.</p></div>
+          </article>
+          <article class="card life__tile span-3 life__planb">
+            <video class="life__video" data-video="assets/video/plan-b.mp4" data-shape="tall" data-full="assets/video/plan-b-full.mp4" poster="assets/video/plan-b.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <div class="life__txt"><h3>Plan B, if AI takes my job</h3><p>Back to the family buffalo. She has never once asked me to fine-tune her.</p></div>
+          </article>
+        <article class="card life__tile span-3 life__glowup">
+            <video class="life__video" data-video="assets/video/glowup.mp4" data-shape="tall" data-full="assets/video/glowup-full.mp4" poster="assets/video/glowup.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <div class="life__txt"><h3>Weekend escape</h3><p>A train ride and a day by the sea, cut to the beat.</p></div>
+          </article>
+          <article class="card life__tile span-3 life__kerala">
+            <video class="life__video" data-video="assets/video/kerala.mp4" data-shape="tall" data-full="assets/video/kerala-full.mp4" poster="assets/video/kerala.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <div class="life__txt"><h3>Solo trip to Kerala</h3><p>Just me, a boat and the Arabian Sea.</p></div>
+          </article>
+        <article class="card life__tile span-3 life__badminton">
+            <video class="life__video" data-video="assets/video/badminton.mp4" data-shape="wide" data-full="assets/video/badminton-full.mp4" poster="assets/video/badminton.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <div class="life__txt"><h3>Plays badminton</h3><p>Quick rallies after work, the best reset for a tired brain.</p></div>
+        </article>
+        <!-- CLIENT SLOT: Shubham's own reels and self videos go in this phone frame (assets/video/*.mp4); until then it plays a still loop -->
+        <article class="card life__tile span-3 life__reel">
+            <video class="life__video" data-video="assets/video/reel.mp4" data-shape="tall" data-full="assets/video/reel-full.mp4" poster="assets/video/reel.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <div class="phone" aria-hidden="true"><div class="phone__screen"><span class="phone__rec"></span><span class="phone__play"></span><span class="phone__bar"></span></div></div>
+          <div class="life__txt"><h3>Makes reels</h3><p>Short films of places and moments. More on my Instagram.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tools" style="--hm: 2" aria-labelledby="tools-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="tools-h">Tools I build with. <span class="muted">Twenty I use every week.</span></h2>
+      </div>
+      <div class="grid grid--top fill tools-row">
+      <div class="frame frame--lit span-7" role="img" aria-label="Python, PyTorch, Hugging Face, Claude Code, OpenAI API, Gemini, Ollama, MCP, LangChain, Streamlit, CrewAI, n8n, ChromaDB, Pinecone, FAISS, LiveKit, FastAPI, Docker, AWS and Azure"><div class="tools">
+        <div><span class="ic-tile ic-tile--72"><img class="ic" data-icon="python" src="assets/icons/python.svg" alt="" width="43" height="43" loading="lazy"></span><span class="t-label">Python</span></div>
+        <div><span class="ic-tile ic-tile--72"><img class="ic" data-icon="pytorch" src="assets/icons/pytorch.svg" alt="" width="43" height="43" loading="lazy"></span><span class="t-label">PyTorch</span></div>
+        <div><span class="ic-tile ic-tile--72"><img class="ic" data-icon="hugging-face" src="assets/icons/hugging-face.svg" alt="" width="43" height="43" loading="lazy"></span><span class="t-label">Hugging Face</span></div>
+        <div><span class="ic-tile ic-tile--72"><img class="ic ic-land" data-icon="claude-code" src="assets/icons/claude-code.svg" alt="" width="43" height="27" loading="lazy"></span><span class="t-label">Claude Code</span></div>
+        <div><span class="ic-tile ic-tile--72"><img class="ic" data-icon="openai" src="assets/icons/openai.svg" alt="" width="43" height="43" loading="lazy"></span><span class="t-label">OpenAI API</span></div>
+        <div><span class="ic-tile ic-tile--72"><img class="ic" data-icon="gemini" src="assets/icons/gemini.svg" alt="" width="40" height="40" loading="lazy"></span><span class="t-label">Gemini</span></div>
+        <div><span class="ic-tile ic-tile--72"><img class="ic ic-tall" data-icon="ollama" src="assets/icons/ollama.svg" alt="" width="30" height="40" loading="lazy"></span><span class="t-label">Ollama</span></div>
+        <div><span class="ic-tile ic-tile--72"><img class="ic" data-icon="mcp" src="assets/icons/mcp.svg" alt="" width="36" height="40" loading="lazy"></span><span class="t-label">MCP</span></div>
+        <div><span class="ic-tile ic-tile--72"><img class="ic" data-icon="langchain" src="assets/icons/langchain.svg" alt="" width="43" height="43" loading="lazy"></span><span class="t-label">LangChain</span></div>
+        <div><span class="ic-tile ic-tile--72"><img class="ic ic-wide" data-icon="streamlit" src="assets/icons/streamlit.svg" alt="" width="40" height="22" loading="lazy"></span><span class="t-label">Streamlit</span></div>
+        <div><span class="ic-tile ic-tile--72"><img class="ic ic-wide" data-icon="crewai" src="assets/icons/crewai.svg" alt="" width="44" height="13" loading="lazy"></span><span class="t-label">CrewAI</span></div>
+        <div><span class="ic-tile ic-tile--72"><img class="ic ic-wide" data-icon="n8n" src="assets/icons/n8n.svg" alt="" width="42" height="22" loading="lazy"></span><span class="t-label">n8n</span></div>
+        <div><span class="ic-tile ic-tile--72"><img class="ic ic-land" data-icon="chroma" src="assets/icons/chroma.svg" alt="" width="40" height="26" loading="lazy"></span><span class="t-label">ChromaDB</span></div>
+        <div><span class="ic-tile ic-tile--72"><img class="ic" data-icon="pinecone" src="assets/icons/pinecone.svg" alt="" width="36" height="40" loading="lazy"></span><span class="t-label">Pinecone</span></div>
+        <div><span class="ic-tile ic-tile--72"><img class="ic ic-land" data-icon="meta" src="assets/icons/meta.svg" alt="" width="40" height="27" loading="lazy"></span><span class="t-label">FAISS</span></div>
+        <div><span class="ic-tile ic-tile--72"><img class="ic" data-icon="livekit" src="assets/icons/livekit.svg" alt="" width="40" height="40" loading="lazy"></span><span class="t-label">LiveKit</span></div>
+        <div><span class="ic-tile ic-tile--72"><img class="ic" data-icon="fastapi" src="assets/icons/fastapi.svg" alt="" width="43" height="43" loading="lazy"></span><span class="t-label">FastAPI</span></div>
+        <div><span class="ic-tile ic-tile--72"><img class="ic" data-icon="docker" src="assets/icons/docker.svg" alt="" width="43" height="43" loading="lazy"></span><span class="t-label">Docker</span></div>
+        <div><span class="ic-tile ic-tile--72"><img class="ic" data-icon="aws" src="assets/icons/aws.svg" alt="" width="43" height="43" loading="lazy"></span><span class="t-label">AWS</span></div>
+        <div><span class="ic-tile ic-tile--72"><img class="ic" data-icon="azure" src="assets/icons/azure.svg" alt="" width="40" height="38" loading="lazy"></span><span class="t-label">Azure</span></div>
+      </div></div>
+      <div class="frame frame--lit span-5 start-8 tools-term"><div class="stage"><div class="at-rise fit" style="--fit-max:440px;--ax:max(32px, 50% - 220px);--ay:50%;--ay-sm:50%;translate:0 -50%" data-ui-loop>
+        <div class="ui ui-panel ui-term" data-ui="terminal-run">
+          <div class="ui-term__head">
+            <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="ui-term__title">ml-stack</span>
+            <span class="ui-meta">bash</span>
+            <span class="ui-spacer"></span>
+          </div>
+          <div class="ui-term__screen" data-term-screen>
+            <div class="ui-term__track" data-term-track>
+              <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">shubham/</span>ml-stack</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>pip install -r requirements.txt</span></div>
+              <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>5 of 5 packages</span></div>
+              <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">torch</span><span class="ui-term__n">2.5.1</span><span class="ui-term__t">8.2s</span></div>
+              <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">transformers</span><span class="ui-term__n">4.46.3</span><span class="ui-term__t">2.1s</span></div>
+              <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">langchain</span><span class="ui-term__n">0.3.9</span><span class="ui-term__t">1.4s</span></div>
+              <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">faiss-cpu</span><span class="ui-term__n">1.9.0</span><span class="ui-term__t">0.9s</span></div>
+              <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">fastapi</span><span class="ui-term__n">0.115.5</span><span class="ui-term__t">0.6s</span></div>
+              <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+              <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Installed</b><span class="ui-term__dim">in 13.2s</span></div>
+              <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">shubham/</span>ml-stack</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+            </div>
+          </div>
+        </div>
+      </div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="goals" data-moment="letters-assemble" data-moment-opts='{"spread": 0.5}' aria-labelledby="goals-h">
+    <div class="wrap">
+      <h2 id="goals-h" class="mo-la__type">AI that reasons and ships</h2>
+      <p class="mo-la__sub">What I want to build in the next three years.</p>
+      <ul class="rows">
+        <li><span class="rows__name">Agents that plan and correct themselves</span><span class="rows__value">Multi-agent systems</span></li>
+        <li><span class="rows__name">Small models tuned for one domain</span><span class="rows__value">Llama, Mistral fine-tuning</span></li>
+        <li><span class="rows__name">One standard way for apps to talk to LLMs</span><span class="rows__value">Model Context Protocol</span></li>
+      </ul>
+      <p class="t-small" style="margin-top: var(--s-6)"><a class="link" href="https://www.linkedin.com/in/shubham-yadav-ds/" target="_blank" rel="noopener">Follow my work on LinkedIn</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Building something with AI agents</h2>
+        <p class="t-small muted">One page, PDF. I reply to every email within two days.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="resume.pdf" download>Get my CV<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Shubham Yadav</a>
+          <p class="footer__lede">AI engineer building LLM agents and RAG systems.</p>
+        </div>
+        <div class="span-2 footer__col"><h4>Work</h4><ul><li><a href="#work">Chintan GPT</a></li><li><a href="#projects">Projects</a></li></ul></div>
+        <div class="span-2 footer__col"><h4>Me</h4><ul><li><a href="#journey">Journey</a></li><li><a href="#goals">Goals</a></li></ul></div>
+        <div class="span-2 footer__col"><h4>Tools</h4><ul><li><a href="#tools">Stack</a></li></ul></div>
+        <div class="span-2 footer__col"><h4>Contact</h4><ul><li><a href="mailto:sy247792@gmail.com">Email me</a></li><li><a href="https://www.linkedin.com/in/shubham-yadav-ds/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/shubshub-bol" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.instagram.com/shubhamyadav__21/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://x.com/shubham67704972" target="_blank" rel="noopener">X</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Shubham Yadav<span class="visits" hidden> &middot; <b class="visits__n"></b> visitors</span></span>
+        <nav class="socials-row socials-row--foot" aria-label="My profiles">
+            <a href="https://github.com/shubshub-bol" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+            <a href="https://www.linkedin.com/in/shubham-yadav-ds/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/icons/linkedin-icon.svg" alt="" width="20" height="20"></a>
+            <a href="https://x.com/shubham67704972" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
+            <a href="https://www.instagram.com/shubhamyadav__21/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+          </nav>
+        <span class="t-small muted">Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<dialog class="game" aria-label="Claude Hop, a mini game">
+  <div class="game__head"><p class="game__title">Claude Hop</p><p class="game__stats">Score <b class="game__score">0</b> · Best <b class="game__best">0</b></p><button class="game__close" type="button" aria-label="Close the game">&times;</button></div>
+  <canvas width="640" height="240"></canvas>
+  <p class="game__hint">Jump the bugs (Space, Up or tap; hold to go higher). Duck the flying ones (Down or swipe down). Grab the sparks.</p>
+</dialog>
+<dialog class="viewer" aria-label="Video">
+  <div class="viewer__head"><p class="viewer__title"></p><button class="viewer__close" type="button" aria-label="Close the video">&times;</button></div>
+  <video class="viewer__video" controls playsinline></video>
+</dialog>
+<div class="soundtrack">
+  <div class="soundtrack__card" aria-label="Now playing">
+    <div class="soundtrack__frame"><div class="soundtrack__player"></div></div>
+    <p class="soundtrack__now"><b>Dilruba Dilnasheen</b><span>Rito Riba</span></p>
+  </div>
+  <button class="soundtrack__btn" type="button" aria-pressed="false" aria-label="Play the song"><svg class="vinyl" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2b2420"/><circle cx="20" cy="20" r="15.5" fill="none" stroke="#4a3f38" stroke-width=".8"/><circle cx="20" cy="20" r="12.5" fill="none" stroke="#4a3f38" stroke-width=".8"/><path d="M8 13a14 14 0 0 1 9-6" stroke="#8a7a6f" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="20" r="8" fill="#f2a15f"/><circle cx="20" cy="20" r="8" fill="url(#vinylLabel)"/><circle cx="20" cy="20" r="1.6" fill="#2b2420"/><defs><radialGradient id="vinylLabel"><stop offset="0" stop-color="#f7d9c4"/><stop offset="1" stop-color="#c8583a"/></radialGradient></defs></svg><svg class="vinyl__play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="#fff"/></svg></button>
+</div>
+<script>
+  // each Beyond code tile plays its own video once the file is in assets/video; muted, looping, only while on screen
+  (() => { const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (!v.src) return; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { threshold: .25 });
+    document.querySelectorAll('.life__video').forEach((v) => { fetch(v.dataset.video, { method: 'HEAD' }).then((r) => { if (!r.ok) return;
+      v.src = v.dataset.video; v.closest('.life__tile').classList.add('has-video'); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; io.observe(v); }).catch(() => {}); }); })();
+</script>
+<script>
+  // click a video tile: its full video opens with sound; the background music pauses meanwhile
+  (() => { const dlg = document.querySelector('.viewer'), vid = dlg.querySelector('video'), title = dlg.querySelector('.viewer__title');
+    const music = document.querySelector('.soundtrack'); let resume = false;
+    function open(tile) { const v = tile.querySelector('.life__video'); if (!tile.classList.contains('has-video')) return;
+      dlg.classList.toggle('is-tall', v.dataset.shape === 'tall'); vid.src = v.dataset.full || v.dataset.video; vid.poster = v.getAttribute('poster') || ''; vid.muted = false;
+      title.textContent = tile.querySelector('h3, .life__big')?.textContent || '';
+      window.siteMusic?.duck();
+      dlg.showModal(); vid.play().catch(() => {}); }
+    function close() { vid.pause(); vid.removeAttribute('src'); vid.load(); if (dlg.open) dlg.close(); }
+    dlg.addEventListener('close', () => { vid.pause(); window.siteMusic?.restore(); });
+    dlg.querySelector('.viewer__close').addEventListener('click', close);
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+    document.querySelectorAll('.life__tile').forEach((t) => {
+      t.addEventListener('click', () => open(t));
+      t.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && t.classList.contains('has-video')) { e.preventDefault(); open(t); } });
+    });
+    // tiles with a video can be reached with the keyboard
+    new MutationObserver(() => document.querySelectorAll('.life__tile.has-video').forEach((t) => { t.tabIndex = 0; t.setAttribute('role', 'button'); t.setAttribute('aria-label', 'Play the video: ' + (t.querySelector('h3, .life__big')?.textContent || '')); }))
+      .observe(document.querySelector('#life'), { subtree: true, attributes: true, attributeFilter: ['class'] });
+  })();
+</script>
+<script>
+  // the top bar: clear at the top, hidden while scrolling down, back on the way up
+  (() => { const html = document.documentElement; let last = scrollY, r = 0;
+    const f = () => { r = 0; const y = scrollY; html.classList.toggle('nav-top', y < 40);
+      if (Math.abs(y - last) > 6) { html.classList.toggle('nav-hide', y > last && y > 160 && !document.querySelector('header.nav :hover, header.nav :focus-within, .nav.is-open')); last = y; } };
+    addEventListener('scroll', () => { if (!r) r = requestAnimationFrame(f); }, { passive: true }); f(); })();
+</script>
+<script type="module">
+  // phones: the kit holds the window animations still to save battery; replay the looping ones while they are on screen
+  if (matchMedia('(max-width: 639px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const roots = () => [...document.querySelectorAll('[data-ui-loop] [data-ui]')].filter((el) => el.__ui && el.__ui.restart);
+    const seen = new Set();
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)), { threshold: .3 });
+    setTimeout(() => { roots().forEach((el) => io.observe(el)); setInterval(() => seen.forEach((el) => el.__ui.restart()), 4200); }, 2500);
+  }
+</script>
+<script>
+  // visitor counter (abacus.jasoncameron.dev, free, no account): each browser counts once, later visits only read the total
+  (function () {
+    const URL_BASE = 'https://abacus.jasoncameron.dev', KEY = 'shubshub-bol/visits';
+    let seen = /^(localhost|127.)/.test(location.hostname); try { seen = seen || localStorage.getItem('visited') === '1'; } catch (e) {}   // local previews never count
+    fetch(URL_BASE + (seen ? '/get/' : '/hit/') + KEY).then((r) => r.json()).then((d) => {
+      if (typeof d.value !== 'number') return;
+      try { localStorage.setItem('visited', '1'); } catch (e) {}
+      const el = document.querySelector('.visits'); el.querySelector('.visits__n').textContent = d.value.toLocaleString('en-IN'); el.hidden = false;
+    }).catch(() => {});
+  })();
+</script>
+<script type="module" src="soundtrack.js"></script>
+<script type="module" src="game.js"></script>
+<script type="module" src="claude.js"></script>
+<script>
+  // the hero dive: --p goes 0 to 1 over the first screen of scroll
+  (() => { const d = document.querySelector('.dive'); if (!d || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let r = 0, last = -1; const f = () => { r = 0; const p = Math.round(Math.min(1, Math.max(0, scrollY / innerHeight)) * 500) / 500; if (p === last) return; last = p; d.style.setProperty('--p', p); };
+    addEventListener('scroll', () => { if (!r) r = requestAnimationFrame(f); }, { passive: true }); f(); })();
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script>
+  // Tools: Claude Paglu hops the logo grid. A little story that loops:
+  // Bad Claude (dark) roams, punches logos, and knocks one clean out of its tile. The evicted logo hops to the
+  // Claude Code tile and pleads; Good Claude steps out, gives it his home to shelter in, then walks over and
+  // fights Bad Claude. Good wins: Bad is squashed flat and thrown away. The logo goes back to its own tile,
+  // Good goes home, and Bad comes round to start again with another logo.
+  (function () {
+    const grid = document.querySelector('#tools .tools'); const frame = grid && grid.closest('.frame');
+    if (!frame || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const tiles = [...grid.querySelectorAll('.ic-tile')];
+    const home = tiles.findIndex((t) => t.querySelector('[data-icon="claude-code"]')); if (home < 0) return;
+    const homeImg = tiles[home].querySelector('img');
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    let visible = false;
+    const wait = async (ms) => { await sleep(ms); while (!visible) await sleep(250); };   // the story pauses off screen
+    const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+    const kick = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+    const cols = () => getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    const box = (i) => { const f = frame.getBoundingClientRect(), r = tiles[i].getBoundingClientRect(); return { x: r.left - f.left, y: r.top - f.top, w: r.width, h: r.height }; };
+    const near = (i) => { const c = cols(), r = []; if (i % c) r.push(i - 1); if (i % c < c - 1 && i + 1 < tiles.length) r.push(i + 1); if (i - c >= 0) r.push(i - c); if (i + c < tiles.length) r.push(i + c); return r; };
+    const dist = (a, b) => { const c = cols(); return Math.abs(a % c - b % c) + Math.abs(Math.floor(a / c) - Math.floor(b / c)); };
+
+    function sprite(cls, src, w, h, flip = true) {
+      const el = document.createElement('span'); el.className = 'tool-paglu ' + cls; el.setAttribute('aria-hidden', 'true');
+      el.style.width = w + 'px'; el.style.height = h + 'px'; el.innerHTML = `<img src="${src}" alt="">`; frame.appendChild(el);
+      const img = el.firstChild;
+      const s = { el, at: -1, cur: { x: 0, y: 0 },
+        src(v) { img.src = v; },
+        face(f) { if (flip) el.style.setProperty('--f', f); },
+        mode(m) { if (m) { delete el.dataset.mode; void el.offsetWidth; el.dataset.mode = m; } else delete el.dataset.mode; },
+        show(v) { el.hidden = !v; },
+        top(i, dx = 0) { const b = box(i); return { x: b.x + (b.w - w) / 2 + dx, y: b.y - h + 1 }; },
+        in(i) { const b = box(i); return { x: b.x + (b.w - w) / 2, y: b.y + (b.h - h) / 2 }; },
+        beside(i) { const b = box(i); const left = b.x > 50; return { x: left ? b.x - w + 6 : b.x + b.w - 6, y: b.y + b.h / 2 - h / 2 - 2, f: left ? 1 : -1 }; },
+        place(p) { el.style.transition = 'none'; el.style.translate = `${p.x}px ${p.y}px`; s.cur = p; void el.offsetWidth; el.style.transition = ''; },
+        async hop(p, ms = 420) { if (p.x !== s.cur.x) s.face(p.x > s.cur.x ? 1 : -1);
+          kick(el, 'air'); el.style.transitionDuration = ms + 'ms'; el.style.translate = `${p.x}px ${p.y}px`; s.cur = p; await wait(ms); },
+        async throwTo(p, ms = 800) { s.face(p.x > s.cur.x ? 1 : -1); s.mode('fly'); el.style.transitionDuration = ms + 'ms'; el.style.translate = `${p.x}px ${p.y}px`; s.cur = p; await wait(ms + 20); },
+        async step(to) { const n = near(s.at).sort((a, b) => dist(a, to) - dist(b, to))[0]; await s.hop(s.top(n)); kick(tiles[n], 'is-squash'); s.at = n; await wait(120 + Math.random() * 180); },
+        async walk(to) { while (s.at !== to) await s.step(to); },
+        async walkNextTo(to) { while (dist(s.at, to) > 1) await s.step(to); },
+      };
+      return s;
+    }
+    const CLAUDE = 'assets/icons/claude-code.svg';
+    const good = sprite('is-good', CLAUDE, 40, 25), bad = sprite('is-bad', CLAUDE, 40, 25), refugee = sprite('tool-ref', CLAUDE, 32, 32, false);
+    good.show(false); refugee.show(false);
+
+    async function punch(s, i, times = 2) {
+      const b = s.beside(i); await s.hop(b, 300); s.face(b.f); s.mode('punch');
+      for (let k = 0; k < times; k++) { await wait(220); kick(tiles[i], 'is-hit'); await wait(330); }
+      s.mode();
+    }
+    async function swing(a, d, dodge) {
+      a.mode('jab'); await wait(200); d.mode(dodge ? 'dodge' : 'hurt'); await wait(420); a.mode('guard'); d.mode('guard'); await wait(160);
+    }
+    // Good fights Bad on top of the tile Bad is sitting on; Good always wins
+    async function showdown() {
+      const v = bad.at, t = good.top(v); const goodLeft = good.cur.x <= t.x;
+      const L = { x: t.x - 22, y: t.y }, R = { x: t.x + 22, y: t.y };
+      await bad.hop(goodLeft ? R : L, 260); bad.face(goodLeft ? -1 : 1);
+      await good.hop(goodLeft ? L : R, 380); good.face(goodLeft ? 1 : -1);
+      good.mode('guard'); bad.mode('guard'); await wait(700);
+      await swing(bad, good); await swing(good, bad); await swing(bad, good, true); await swing(good, bad);
+      good.mode('ko'); await wait(220); bad.mode('flat'); kick(tiles[v], 'is-hit'); await wait(700);
+      good.mode();
+      const far = rnd(tiles.map((_, k) => k).filter((k) => k !== home && dist(k, v) >= 2));
+      await bad.throwTo(bad.top(far)); bad.at = far; bad.mode('dizzy'); kick(tiles[far], 'is-squash'); await wait(600);
+      await wait(700); bad.mode('sulk'); return far;   // Bad gets up and sulks while the others go home
+    }
+
+    async function story() {
+      bad.at = rnd(tiles.map((_, k) => k).filter((k) => k !== home && dist(k, home) >= 2)); bad.place(bad.top(bad.at));
+      while (!visible) await sleep(250);
+      let last = -1;
+      for (;;) {
+        // 1. Bad roams and bullies
+        bad.mode();
+        for (let k = 0, n = 2 + Math.floor(Math.random() * 3); k < n; k++) {
+          await wait(300 + Math.random() * 500);
+          const to = rnd(near(bad.at).filter((j) => j !== home)); await bad.hop(bad.top(to)); bad.at = to; kick(tiles[to], 'is-squash');
+          if (Math.random() < .4) { await punch(bad, to); await bad.hop(bad.top(to), 300); }
+        }
+        // 2. Bad knocks a logo out of its tile and sits on it
+        const victims = near(bad.at).filter((j) => j !== home && j !== last); const v = victims.length ? rnd(victims) : rnd(near(bad.at).filter((j) => j !== home));
+        last = v; const vImg = tiles[v].querySelector('img');
+        await punch(bad, v, 1); bad.mode('ko'); await wait(200);
+        refugee.src(vImg.src); refugee.place(refugee.in(v)); refugee.show(true); vImg.classList.add('is-out');
+        const land = rnd(near(v).filter((j) => j !== home && j !== bad.at)) ?? rnd(near(v));
+        await refugee.throwTo(refugee.top(land), 650); refugee.at = land; refugee.mode('dizzy');
+        bad.mode(); await bad.hop(bad.top(v), 320); bad.at = v; bad.mode('gloat'); await wait(900); refugee.mode();
+        // 3. the logo goes to Good Claude for help
+        if (dist(refugee.at, home) > 1) await refugee.walkNextTo(home);
+        if (refugee.at === home) await refugee.step(v);
+        refugee.mode('plead'); await wait(1300);
+        good.place(good.in(home)); good.show(true); homeImg.classList.add('is-out');
+        await good.hop(good.top(home), 320); good.at = home; good.face(refugee.cur.x < good.cur.x ? -1 : 1); refugee.mode();
+        good.mode('nod'); await wait(700); good.mode();
+        // 4. Good gives his home to the logo and goes to fight
+        await refugee.hop(refugee.in(home), 360); refugee.at = home;
+        bad.mode('guard');
+        good.at = home; if (dist(home, v) > 1) await good.walkNextTo(v);
+        const far = await showdown();
+        // 5. everyone goes home
+        await good.hop(good.top(v), 300); good.at = v; good.mode('nod'); await wait(500); good.mode();
+        await refugee.hop(refugee.top(home), 320);
+        await refugee.walk(v); await refugee.hop(refugee.in(v), 300); refugee.show(false); vImg.classList.remove('is-out'); kick(tiles[v], 'is-squash');
+        await good.walk(home); await good.hop(good.in(home), 260); good.show(false); homeImg.classList.remove('is-out'); kick(homeImg, 'is-win');
+        await wait(1200); bad.at = far;
+      }
+    }
+    new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: .25 }).observe(frame);
+    story();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status line options</title>
+<link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; } body { margin: 0; font-family: "Reddit Sans", sans-serif; background: #fbf4ee; color: #2b2420; }
+  .opt { position: relative; height: 380px; display: grid; place-content: center; justify-items: center; text-align: center; gap: 18px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 20%, rgb(255 236 200 / .9), transparent 45%), linear-gradient(#a9cdee, #f6dccb 70%, #f9c9a8); border-bottom: 6px solid #fbf4ee; }
+  .tag { position: absolute; top: 14px; left: 14px; background: #2b2420; color: #fbf4ee; font: 600 14px/1 "Reddit Sans"; padding: 8px 12px; border-radius: 99px; }
+  h1 { font: 400 clamp(56px, 8vw, 120px)/.92 "Instrument Serif", serif; text-transform: uppercase; margin: 0; }
+  /* A: editorial line */
+  .ed { font: italic 400 24px/1 "Instrument Serif", serif; letter-spacing: .01em; margin: 0; display: flex; align-items: center; gap: 14px; }
+  .ed::before, .ed::after { content: ""; width: 40px; height: 1px; background: rgb(43 36 32 / .4); }
+  /* B: logo only */
+  .lo { margin: 0; display: flex; align-items: center; gap: 10px; font: italic 400 20px/1 "Instrument Serif", serif; color: #4a3f38; }
+  .lo img { height: 26px; }
+  /* C: nothing above, role in the line below */
+  .lead { font-size: 20px; max-width: 34em; margin: 0; }
+  .b1 { margin: 0; display: flex; align-items: center; gap: 12px; font: italic 400 24px/1 "Instrument Serif", serif; color: #3a302a; }
+  .b1 img { height: 30px; width: auto; transform: translateY(2px); }
+  .b2::before, .b2::after { content: ""; width: 48px; height: 1px; background: rgb(43 36 32 / .35); }
+</style>
+</head>
+<body>
+  <section class="opt"><span class="tag">B1 · Clean wordmark, larger</span>
+    <p class="b1">now at <img src="assets/logos/bradsol-word.png" alt="Bradsol"></p>
+    <h1>Shubham Yadav,<br>AI engineer</h1>
+  </section>
+  <section class="opt"><span class="tag">B2 · With fine lines</span>
+    <p class="b1 b2">now at <img src="assets/logos/bradsol-word.png" alt="Bradsol"></p>
+    <h1>Shubham Yadav,<br>AI engineer</h1>
+  </section>
+  <section class="opt"><span class="tag">B3 · Role + logo</span>
+    <p class="b1">Agentic AI developer, now at <img src="assets/logos/bradsol-word.png" alt="Bradsol"></p>
+    <h1>Shubham Yadav,<br>AI engineer</h1>
+  </section>
+</body>
+</html>
