@@ -13,3 +13,5 @@ assets/layout/img
 assets/moments/_demo
 .env*
 .gitignore
+glass-preview.js
+glass-extras.js

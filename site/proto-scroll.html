@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll animation options</title>
+<link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400..700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font-family: "Reddit Sans", sans-serif; background: #efe6dc; color: #2b2420; }
+  h1 { font: 400 36px/1 "Instrument Serif", serif; text-transform: uppercase; margin: 0 0 16px; }
+  .opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .opt h2 { font: 400 24px/1 "Instrument Serif", serif; text-transform: uppercase; margin: 0 0 8px; } .opt h2 b { color: #c8583a; font-weight: 400; margin-right: 6px; }
+  .phone { position: relative; height: 560px; border-radius: 26px; border: 8px solid #2b2420; background: #fbf4ee; overflow: hidden; }
+  .scroller { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; }
+  .scroller::-webkit-scrollbar { display: none; }
+  .sec { position: relative; padding: 28px 16px; min-height: 300px; }
+  .sec h3 { font: 400 28px/.95 "Instrument Serif", serif; text-transform: uppercase; margin: 0 0 12px; }
+  .blk { height: 120px; border-radius: 14px; background: linear-gradient(160deg, #bfdcef, #f6dccb); margin-bottom: 10px; }
+  .blk.s { height: 46px; background: #f3e8de; }
+  .hero { height: 380px; display: grid; place-items: center; background: linear-gradient(#bfdcef, #f6dccb 60%, #8fbf87); font: 400 30px/1 "Instrument Serif", serif; text-transform: uppercase; text-align: center; }
+  .t1 { background: #fbf4ee; } .t2 { background: #f3e8de; } .t3 { background: #eef3f6; } .t4 { background: #f6efe4; }
+
+  /* A: card dive, the hero's own move, on every section: the section's panel grows from a rounded inset card to full */
+  .A .sec { padding: 0; }
+  .A .card { margin: 0 auto; padding: 28px 16px; min-height: 300px; transform: scale(calc(.86 + var(--v, 0) * .14)); border-radius: calc((1 - var(--v, 0)) * 28px); }
+  /* B: stack roll-up, each section slides up over the last like a deck */
+  .B .sec { position: sticky; top: 0; min-height: 560px; border-radius: 26px 26px 0 0; box-shadow: 0 -10px 30px rgb(60 40 30 / .14); }
+  /* C: rise in, blocks lift and fade in one after another */
+  .C .rise { opacity: 0; transform: translateY(40px) scale(.97); transition: opacity .6s, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .C .rise.in { opacity: 1; transform: none; }
+  /* D: heading letters assemble, like the Goals section */
+  .D h3 .ch { display: inline-block; opacity: 0; transform: translateY(30px) rotate(12deg); transition: opacity .4s, transform .6s cubic-bezier(.2,1.3,.4,1); }
+  .D h3.in .ch { opacity: 1; transform: none; }
+  .D .blk { opacity: 0; transition: opacity .8s .3s; } .D .sec.in .blk { opacity: 1; }
+  .hint { position: absolute; bottom: 10px; left: 50%; translate: -50% 0; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; opacity: .55; pointer-events: none; z-index: 5; }
+</style>
+</head>
+<body>
+<h1>Same scroll animation on every section</h1>
+<div class="opts" id="opts"></div>
+<script>
+  const OPTS = [['A', 'Card dive'], ['B', 'Stack roll-up'], ['C', 'Rise in'], ['D', 'Letters assemble']];
+  const NAMES = ['Chintan GPT', 'Projects', 'Journey', 'Beyond code', 'Tools', 'Goals'];
+  const sec = (k, n, i) => {
+    const inner = `<h3>${n}</h3><div class="blk ${k === 'C' ? 'rise' : ''}"></div><div class="blk s ${k === 'C' ? 'rise' : ''}"></div><div class="blk s ${k === 'C' ? 'rise' : ''}"></div>`;
+    return k === 'A' ? `<section class="sec t${i % 4 + 1}"><div class="card t${(i + 1) % 4 + 1}">${inner}</div></section>` : `<section class="sec t${i % 4 + 1}">${inner}</section>`;
+  };
+  document.getElementById('opts').innerHTML = OPTS.map(([k, name]) => `<div class="opt"><h2><b>${k}</b>${name}</h2>
+    <div class="phone"><div class="scroller ${k}"><div class="hero">Shubham Yadav,<br>AI engineer</div>${NAMES.map((n, i) => sec(k, n, i)).join('')}</div><span class="hint">scroll</span></div></div>`).join('');
+  // D: split headings into letters
+  document.querySelectorAll('.D h3').forEach((h) => { h.innerHTML = [...h.textContent].map((c, i) => `<span class="ch" style="transition-delay:${i * 30}ms">${c === ' ' ? '&nbsp;' : c}</span>`).join(''); });
+  document.querySelectorAll('.scroller').forEach((sc) => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); } }), { root: sc, threshold: .3 });
+    sc.querySelectorAll('.rise, .D h3, .D .sec').forEach((el) => io.observe(el));
+    if (sc.classList.contains('A')) {
+      const tick = () => { const r = sc.getBoundingClientRect(); sc.querySelectorAll('.card').forEach((c) => { const b = c.parentElement.getBoundingClientRect();
+        const v = Math.max(0, Math.min(1, 1 - (b.top - r.top) / (r.height * .7))); c.style.setProperty('--v', v.toFixed(3)); }); };
+      sc.addEventListener('scroll', tick, { passive: true }); tick();
+    }
+  });
+  // autoplay: scroll each phone slowly so the motion shows without touching it
+  const all = [...document.querySelectorAll('.scroller')]; let dir = 1, t = 0;
+  function auto() { all.forEach((s) => { s.scrollTop = t; }); t += dir * 2.2; const max = all[0].scrollHeight - all[0].clientHeight; if (t > max || t < 0) { dir = -dir; } requestAnimationFrame(auto); }
+  setTimeout(auto, 600);
+</script>
+</body>
+</html>

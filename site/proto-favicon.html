@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favicon options</title>
+<link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px; font-family: "Reddit Sans", sans-serif; background: #fbf4ee; color: #2b2420; }
+  h1 { font: 400 40px/1 "Instrument Serif", serif; text-transform: uppercase; margin: 0 0 20px; }
+  .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .opt { background: #fff; border-radius: 18px; padding: 18px; display: grid; gap: 14px; box-shadow: 0 2px 10px rgb(90 60 40 / .08); }
+  .opt h2 { margin: 0; font: 600 15px/1.2 "Reddit Sans"; } .opt h2 b { color: #c8583a; margin-right: 6px; }
+  .row { display: flex; align-items: end; gap: 18px; }
+  .big { width: 112px; height: 112px; } .s32 { width: 32px; height: 32px; } .s16 { width: 16px; height: 16px; }
+  .tab { display: flex; align-items: center; gap: 8px; background: #202124; color: #e8eaed; border-radius: 10px 10px 0 0; padding: 8px 12px; font: 13px "Segoe UI", sans-serif; width: 220px; }
+  .tab.light { background: #dee1e6; color: #202124; }
+  .ic { display: block; }
+</style>
+</head>
+<body>
+<h1>Favicon options · you + the site</h1>
+<div class="opts" id="opts"></div>
+
+<!-- A: Rubik's cube face in the site's pastel palette (solves cubes) -->
+<template id="t-a"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#2b2420"/>
+  <g transform="translate(4 4)">
+    <rect x="0" y="0" width="7" height="7" rx="1.6" fill="#c8583a"/><rect x="8.5" y="0" width="7" height="7" rx="1.6" fill="#f2c96b"/><rect x="17" y="0" width="7" height="7" rx="1.6" fill="#8fc1e3"/>
+    <rect x="0" y="8.5" width="7" height="7" rx="1.6" fill="#8fbf87"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.6" fill="#c8583a"/><rect x="17" y="8.5" width="7" height="7" rx="1.6" fill="#f0a8a0"/>
+    <rect x="0" y="17" width="7" height="7" rx="1.6" fill="#fbf4ee"/><rect x="8.5" y="17" width="7" height="7" rx="1.6" fill="#8fc1e3"/><rect x="17" y="17" width="7" height="7" rx="1.6" fill="#c8583a"/>
+  </g></svg></template>
+
+<!-- B: isometric pastel cube (3D) -->
+<template id="t-b"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#fbf4ee"/>
+  <g stroke="#2b2420" stroke-width=".7" stroke-linejoin="round">
+    <path d="M16 3 L28 9.5 L16 16 L4 9.5Z" fill="#f2c96b"/>
+    <path d="M4 9.5 L16 16 L16 29 L4 22.5Z" fill="#c8583a"/>
+    <path d="M28 9.5 L16 16 L16 29 L28 22.5Z" fill="#8fc1e3"/>
+    <path d="M8 7.33 L20 13.83 M12 5.17 L24 11.67 M24 7.33 L12 13.83 M20 5.17 L8 11.67" fill="none"/>
+    <path d="M4 13.83 L16 20.33 M4 18.17 L16 24.67 M8 11.67 L8 24.67 M12 13.83 L12 26.83" fill="none"/>
+    <path d="M28 13.83 L16 20.33 M28 18.17 L16 24.67 M24 11.67 L24 24.67 M20 13.83 L20 26.83" fill="none"/>
+  </g></svg></template>
+
+<!-- C: boxing glove (boxes every week) -->
+<template id="t-c"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#bfdcef"/>
+  <path d="M10.5 22 C7 20 6 15 7.5 11 C9 6.5 13 4.5 17.5 5 C22.5 5.5 25.5 9 25.5 13.5 C25.5 17 24 19.5 22 21 L22 22Z" fill="#c8583a"/>
+  <path d="M7.6 14.5 C6 12.5 6.5 9.5 9 9 C11 8.7 12.2 10.5 11.8 12.6" fill="#d96f4f"/>
+  <path d="M12 12.8 C13.5 11.3 16.5 11 19 12.2" fill="none" stroke="#a8432a" stroke-width="1.1" stroke-linecap="round"/>
+  <rect x="10" y="21.5" width="12.5" height="6" rx="1.5" fill="#fbf4ee"/><rect x="10" y="23.8" width="12.5" height="1.4" fill="#c8583a"/>
+  <path d="M13 9 C14.5 7.6 16.8 7.3 18.5 7.8" fill="none" stroke="#f3a588" stroke-width="1.1" stroke-linecap="round"/></svg></template>
+
+<!-- D: ace of spades with an S (card tricks) -->
+<template id="t-d"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#c8583a"/>
+  <rect x="7" y="4" width="18" height="24" rx="3" fill="#fbf4ee" transform="rotate(-8 16 16)"/>
+  <g transform="rotate(-8 16 16)"><path d="M16 9.5 C16 9.5 10.5 14 10.5 17 C10.5 19.2 12.6 20.3 14.4 19.4 C14.1 21 13.4 22.2 12.6 23 L19.4 23 C18.6 22.2 17.9 21 17.6 19.4 C19.4 20.3 21.5 19.2 21.5 17 C21.5 14 16 9.5 16 9.5Z" fill="#2b2420"/>
+  <text x="9.6" y="9.8" font-family="Instrument Serif, serif" font-size="6" fill="#c8583a">A</text></g></svg></template>
+
+<!-- E: an original pixel buddy in the Paglu spirit: headband, boxing stance (not the Claude Code mark) -->
+<template id="t-e"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" rx="3.5" fill="#fbf4ee"/>
+  <g fill="#c8583a"><rect x="4" y="3" width="8" height="8"/><rect x="3" y="5" width="1" height="5"/><rect x="12" y="5" width="1" height="5"/>
+  <rect x="5" y="11" width="2" height="2"/><rect x="9" y="11" width="2" height="2"/></g>
+  <rect x="4" y="4" width="8" height="1" fill="#8fc1e3"/><rect x="12" y="4" width="2" height="1" fill="#8fc1e3"/><rect x="13" y="3" width="1" height="1" fill="#8fc1e3"/>
+  <g fill="#2b2420"><rect x="6" y="6" width="1" height="2"/><rect x="9" y="6" width="1" height="2"/><rect x="7" y="9" width="2" height="1"/></g>
+  <g fill="#2b2420"><rect x="1" y="7" width="2" height="2"/><rect x="13" y="7" width="2" height="2"/></g></svg></template>
+
+<!-- F: medal (two marathons) with the dot mark -->
+<template id="t-f"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#fbf4ee"/>
+  <path d="M10 2 L14.5 13 L17.5 13 L13 2Z" fill="#8fc1e3"/><path d="M22 2 L17.5 13 L14.5 13 L19 2Z" fill="#c8583a"/>
+  <circle cx="16" cy="20" r="9" fill="#f2c96b"/><circle cx="16" cy="20" r="7" fill="none" stroke="#d9a63e" stroke-width="1.2"/>
+  <g fill="#c8583a" transform="translate(11.2 15.2) scale(.4)"><circle cx="6.5" cy="6.5" r="4.5"/><circle cx="17.5" cy="6.5" r="4.5"/><circle cx="6.5" cy="17.5" r="4.5"/><rect x="13" y="13" width="9" height="9" rx="1.5"/></g></svg></template>
+
+<script>
+  const O = [['a', "Pastel Rubik's cube", 'You solve cubes; site palette on dark'], ['b', '3D cube', 'Same idea, isometric'], ['c', 'Boxing glove', 'You box every week; hero sky blue'],
+             ['d', 'Ace of spades', 'Card tricks; orange table'], ['e', 'Pixel buddy', 'Original 8-bit you: headband, gloves up'], ['f', 'Marathon medal', 'Two marathons, the site mark on the medal']];
+  document.getElementById('opts').innerHTML = O.map(([k, name, note]) => {
+    const svg = document.getElementById('t-' + k).innerHTML;
+    return `<div class="opt"><h2><b>${k.toUpperCase()}</b>${name}</h2>
+      <div class="row"><span class="ic big">${svg}</span><span class="ic s32">${svg}</span><span class="ic s16">${svg}</span></div>
+      <div class="tab"><span class="ic s16">${svg}</span>Shubham Yadav: AI engi…</div>
+      <div class="tab light"><span class="ic s16">${svg}</span>Shubham Yadav: AI engi…</div>
+      <span style="font-size:13px;color:#6e6158">${note}</span></div>`;
+  }).join('');
+  document.querySelectorAll('.ic svg').forEach((s) => { s.setAttribute('width', '100%'); s.setAttribute('height', '100%'); });
+</script>
+</body>
+</html>

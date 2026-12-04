@@ -1,6 +1,6 @@
 // Background music, never a visible video.
 // Every device: "Dilruba Dilnasheen" by Rito Riba from the label's official YouTube video, in a hidden player.
-// Browsers never allow sound before the visitor interacts, so it starts on the first tap, click or key.
+// Music is the visitor's choice: it starts only from the record button or its "Tap for music" bubble.
 const VIDEO = 'Ddm7VUgw5Vw';
 const STATIONS = [
   { name: 'REYFM #LOFI', url: 'https://listen.reyfm.de/lofi_320kbps.mp3' },
@@ -45,7 +45,7 @@ function youtubeEngine() {
       width: 240, height: 200, videoId: VIDEO,
       playerVars: { controls: 0, disablekb: 1, loop: 1, playlist: VIDEO, modestbranding: 1, playsinline: 1, rel: 0 },
       events: {
-        onReady: () => { ready = true; player.setVolume(VOL); if (on) { player.unMute(); player.playVideo(); } else tryAutoplay(); },
+        onReady: () => { ready = true; player.setVolume(VOL); if (on) { player.unMute(); player.playVideo(); } },
         onStateChange: (e) => {
           if (e.data === YT.PlayerState.PLAYING && !player.isMuted() && !on && (want || !started)) { on = true; want = false; started = true; show(); hideGate(); }
           if (e.data === YT.PlayerState.ENDED && on) player.playVideo();
@@ -53,8 +53,6 @@ function youtubeEngine() {
       },
     });
   };
-  // some browsers allow sound on landing: try it; otherwise the welcome screen's tap starts it
-  function tryAutoplay() { player.unMute(); player.playVideo(); setTimeout(() => { if (!on) player.pauseVideo(); }, 1200); }
   const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.async = true; document.head.appendChild(s);
   return {
     start() { if (ready) { player.unMute(); player.setVolume(VOL); player.playVideo(); } return Promise.resolve(); },
@@ -72,21 +70,11 @@ function play() {
 }
 function mute() { on = false; want = false; show(); engine.stop(); }
 
-// the first click, tap or key anywhere starts the music and lets the visitor in
-let userOff = false;   // set when the visitor pauses with the record button; then taps no longer start it
-// a scroll also ends with touchend, but browsers do not count it as a tap, so only a still finger counts
-let tx = 0, ty = 0;
-addEventListener('touchstart', (e) => { const t = e.touches[0]; tx = t.clientX; ty = t.clientY; }, { capture: true, passive: true });
-function first(e) {
-  hideGate();
-  if (on || want || userOff || box.contains(e.target)) return;
-  if (e.type === 'touchend') { const t = e.changedTouches[0]; if (Math.hypot(t.clientX - tx, t.clientY - ty) > 12) return; }
-  started = true;
-  play();
-}
-// phones grant sound only when the finger lifts (touchend / click), not when it touches down
-for (const t of ['click', 'touchend', 'keydown']) addEventListener(t, first, { capture: true });
-btn.addEventListener('click', () => { started = true; if (on) { userOff = true; mute(); } else { userOff = false; play(); } });
+// music is the visitor's choice: only the record button (or its "Tap for music" bubble) starts it, never a tap elsewhere.
+// Turning it off is remembered for the next visit.
+let userOff = false; try { userOff = localStorage.getItem('music-off') === '1'; } catch (e) {}
+const remember = (off) => { try { localStorage.setItem('music-off', off ? '1' : '0'); } catch (e) {} };
+btn.addEventListener('click', () => { started = true; hideGate(); if (on) { userOff = true; remember(true); mute(); } else { userOff = false; remember(false); play(); } });
 
 // fade the music down while one of the videos plays, and back up after (used by the video viewer)
 let fadeTimer = 0;
@@ -99,9 +87,10 @@ window.siteMusic = {
   restore() { if (!ducked) return; ducked = false; if (!on) return; engine.volume(0); Promise.resolve(engine.start()).catch(() => {}); fadeTo(0, 1, 2000); },
 };
 // the nudge: a few seconds after landing, if nothing is playing yet, the record pulses with "Tap for music"
-const hint = document.createElement('span'); hint.className = 'soundtrack__hint'; hint.textContent = '♪ Tap for music'; hint.setAttribute('aria-hidden', 'true');
+const hint = document.createElement('button'); hint.type = 'button'; hint.className = 'soundtrack__hint'; hint.textContent = '♪ Tap for music';
+hint.addEventListener('click', () => btn.click());
 box.appendChild(hint);
 const unNudge = () => box.classList.remove('is-nudge');
 setTimeout(() => { if (on || want || userOff) return; box.classList.add('is-nudge'); setTimeout(unNudge, 6000); }, 1500);
-for (const t of ['click', 'touchend', 'keydown']) addEventListener(t, () => setTimeout(() => { if (on || want) unNudge(); }, 0), { capture: true });
+btn.addEventListener('click', unNudge); hint.addEventListener('click', unNudge);
 show();
